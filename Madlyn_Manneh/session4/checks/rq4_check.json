@@ -1,0 +1,57 @@
+{
+  "files": {
+    "C": {
+      "checks": {
+        "file_sha256": true
+      },
+      "passed": true
+    },
+    "d_profile": {
+      "ndcg_at_10": 0.03642325144172996,
+      "fallbacks": 1,
+      "parse_repairs": 0,
+      "context_limit_errors": 0,
+      "checks": {
+        "file_sha256": true,
+        "evaluator_accepted": true,
+        "protocol_sha256": true,
+        "ndcg_at_10": true,
+        "flag_counts": true
+      },
+      "passed": true
+    },
+    "e_shuffled_profile": {
+      "ndcg_at_10": 0.033608170725989,
+      "fallbacks": 3,
+      "parse_repairs": 0,
+      "context_limit_errors": 0,
+      "checks": {
+        "file_sha256": true,
+        "evaluator_accepted": true,
+        "protocol_sha256": true,
+        "ndcg_at_10": true,
+        "flag_counts": true
+      },
+      "passed": true
+    }
+  },
+  "pairs": {
+    "D_minus_C": {
+      "mean_delta_all": 0.0007395536000545045,
+      "wins": 9,
+      "ties": 484,
+      "losses": 7,
+      "identical_ordered_top10": 152,
+      "passed": true
+    },
+    "E_minus_D": {
+      "mean_delta_all": -0.0028150807157409597,
+      "wins": 4,
+      "ties": 491,
+      "losses": 5,
+      "identical_ordered_top10": 274,
+      "passed": true
+    }
+  },
+  "all_pass": true
+}

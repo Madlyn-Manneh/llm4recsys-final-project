@@ -1,0 +1,104 @@
+{
+  "all_pass": true,
+  "protocol_sha256_expected": "350165674ae34fbc8cad25051ee86eeae5930690bd96b4f6c65b6ef0af8e629d",
+  "methods": {
+    "raw_history": {
+      "checks": {
+        "file_sha256": true,
+        "evaluator_accepted": true,
+        "protocol_sha256": true,
+        "ndcg_at_10": true,
+        "flag_counts": true
+      },
+      "ndcg_at_10": 0.03454639494537241,
+      "expected_ndcg_at_10": 0.03454639494537241,
+      "fallbacks": 2,
+      "parse_repairs": 0,
+      "context_limit_errors": 0
+    },
+    "structured_history": {
+      "checks": {
+        "file_sha256": true,
+        "evaluator_accepted": true,
+        "protocol_sha256": true,
+        "ndcg_at_10": true,
+        "flag_counts": true
+      },
+      "ndcg_at_10": 0.03699945344764408,
+      "expected_ndcg_at_10": 0.03699945344764408,
+      "fallbacks": 4,
+      "parse_repairs": 1,
+      "context_limit_errors": 0
+    },
+    "qwen_summary": {
+      "checks": {
+        "file_sha256": true,
+        "evaluator_accepted": true,
+        "protocol_sha256": true,
+        "ndcg_at_10": true,
+        "flag_counts": true
+      },
+      "ndcg_at_10": 0.03568369784167545,
+      "expected_ndcg_at_10": 0.03568369784167545,
+      "fallbacks": 1,
+      "parse_repairs": 2,
+      "context_limit_errors": 0
+    },
+    "template_summary": {
+      "checks": {
+        "file_sha256": true,
+        "evaluator_accepted": true,
+        "protocol_sha256": true,
+        "ndcg_at_10": true,
+        "flag_counts": true
+      },
+      "ndcg_at_10": 0.03351980172108056,
+      "expected_ndcg_at_10": 0.03351980172108056,
+      "fallbacks": 1,
+      "parse_repairs": 0,
+      "context_limit_errors": 0
+    },
+    "fact_preserving_summary": {
+      "checks": {
+        "file_sha256": true,
+        "evaluator_accepted": true,
+        "protocol_sha256": true,
+        "ndcg_at_10": true,
+        "flag_counts": true
+      },
+      "ndcg_at_10": 0.033689532148905306,
+      "expected_ndcg_at_10": 0.033689532148905306,
+      "fallbacks": 2,
+      "parse_repairs": 7,
+      "context_limit_errors": 0
+    },
+    "course_ranker": {
+      "checks": {
+        "file_sha256": true,
+        "evaluator_accepted": true,
+        "protocol_sha256": true,
+        "ndcg_at_10": true,
+        "flag_counts": true
+      },
+      "ndcg_at_10": 0.03373011095493411,
+      "expected_ndcg_at_10": 0.03373011095493411,
+      "fallbacks": 133,
+      "parse_repairs": 0,
+      "context_limit_errors": 7
+    },
+    "course_ranker_shuffled": {
+      "checks": {
+        "file_sha256": true,
+        "evaluator_accepted": true,
+        "protocol_sha256": true,
+        "ndcg_at_10": true,
+        "flag_counts": true
+      },
+      "ndcg_at_10": 0.027778238687203922,
+      "expected_ndcg_at_10": 0.027778238687203922,
+      "fallbacks": 139,
+      "parse_repairs": 0,
+      "context_limit_errors": 7
+    }
+  }
+}
