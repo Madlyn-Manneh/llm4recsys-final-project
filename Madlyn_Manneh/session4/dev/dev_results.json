@@ -1,0 +1,150 @@
+{
+  "rule_file_sha256": "483b77a6d243e63d271f59a74be5c29d81008136febe2da96be1649a716ff432",
+  "script_sha256": "0aee1cbb83aea4cf6ccb01d3d6e5fda67a71ebc7b242b74e204c816df5df0c66",
+  "horizon_days": 60,
+  "cohorts": {
+    "2021-03-01": {
+      "users": 356,
+      "listed": 500,
+      "end_exclusive": "2021-04-30",
+      "eligible_assets": 757
+    },
+    "2021-05-01": {
+      "users": 429,
+      "listed": 500,
+      "end_exclusive": "2021-06-30",
+      "eligible_assets": 764
+    },
+    "2021-07-01": {
+      "users": 449,
+      "listed": 500,
+      "end_exclusive": "2021-08-30",
+      "eligible_assets": 774
+    }
+  },
+  "results": {
+    "2021-03-01": {
+      "V0": {
+        "users": 356,
+        "nonempty_truth_users": 110,
+        "empty_truth_users": 246,
+        "ndcg_at_10": 0.172692133671371,
+        "ndcg_at_10_nonempty": 0.5588945417000735
+      },
+      "V1": {
+        "users": 356,
+        "nonempty_truth_users": 110,
+        "empty_truth_users": 246,
+        "ndcg_at_10": 0.173459788632121,
+        "ndcg_at_10_nonempty": 0.5613789523003189
+      },
+      "V2": {
+        "users": 356,
+        "nonempty_truth_users": 110,
+        "empty_truth_users": 246,
+        "ndcg_at_10": 0.1740972638185606,
+        "ndcg_at_10_nonempty": 0.5634420538127961
+      },
+      "V3": {
+        "users": 356,
+        "nonempty_truth_users": 110,
+        "empty_truth_users": 246,
+        "ndcg_at_10": 0.1748649187793106,
+        "ndcg_at_10_nonempty": 0.5659264644130415
+      },
+      "V4": {
+        "users": 356,
+        "nonempty_truth_users": 110,
+        "empty_truth_users": 246,
+        "ndcg_at_10": 0.17141144048584278,
+        "ndcg_at_10_nonempty": 0.5547497528450912
+      }
+    },
+    "2021-05-01": {
+      "V0": {
+        "users": 429,
+        "nonempty_truth_users": 88,
+        "empty_truth_users": 341,
+        "ndcg_at_10": 0.10712345928683913,
+        "ndcg_at_10_nonempty": 0.5222268640233407
+      },
+      "V1": {
+        "users": 429,
+        "nonempty_truth_users": 88,
+        "empty_truth_users": 341,
+        "ndcg_at_10": 0.10672311622283162,
+        "ndcg_at_10_nonempty": 0.5202751915863041
+      },
+      "V2": {
+        "users": 429,
+        "nonempty_truth_users": 88,
+        "empty_truth_users": 341,
+        "ndcg_at_10": 0.1066884560173286,
+        "ndcg_at_10_nonempty": 0.5201062230844768
+      },
+      "V3": {
+        "users": 429,
+        "nonempty_truth_users": 88,
+        "empty_truth_users": 341,
+        "ndcg_at_10": 0.1062881129533211,
+        "ndcg_at_10_nonempty": 0.5181545506474404
+      },
+      "V4": {
+        "users": 429,
+        "nonempty_truth_users": 88,
+        "empty_truth_users": 341,
+        "ndcg_at_10": 0.10990189335892422,
+        "ndcg_at_10_nonempty": 0.5357717301247557
+      }
+    },
+    "2021-07-01": {
+      "V0": {
+        "users": 449,
+        "nonempty_truth_users": 71,
+        "empty_truth_users": 378,
+        "ndcg_at_10": 0.08304863567725468,
+        "ndcg_at_10_nonempty": 0.5251948932265824
+      },
+      "V1": {
+        "users": 449,
+        "nonempty_truth_users": 71,
+        "empty_truth_users": 378,
+        "ndcg_at_10": 0.08339221322447121,
+        "ndcg_at_10_nonempty": 0.5273676582786982
+      },
+      "V2": {
+        "users": 449,
+        "nonempty_truth_users": 71,
+        "empty_truth_users": 378,
+        "ndcg_at_10": 0.08122743153495955,
+        "ndcg_at_10_nonempty": 0.5136777008337583
+      },
+      "V3": {
+        "users": 449,
+        "nonempty_truth_users": 71,
+        "empty_truth_users": 378,
+        "ndcg_at_10": 0.08157100908217609,
+        "ndcg_at_10_nonempty": 0.5158504658858741
+      },
+      "V4": {
+        "users": 449,
+        "nonempty_truth_users": 71,
+        "empty_truth_users": 378,
+        "ndcg_at_10": 0.08437169673297086,
+        "ndcg_at_10_nonempty": 0.5335618568042806
+      }
+    }
+  },
+  "three_window_means": {
+    "V0": 0.12095474287848827,
+    "V1": 0.12119170602647461,
+    "V2": 0.12067105045694959,
+    "V3": 0.12090801360493593,
+    "V4": 0.1218950101925793
+  },
+  "qualified": [
+    "V1",
+    "V4"
+  ],
+  "selected": "V4"
+}

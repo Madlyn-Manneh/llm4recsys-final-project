@@ -1,0 +1,14 @@
+{
+  "method": "team8_v4",
+  "variant": "V4",
+  "cutoff": "2021-09-01",
+  "users": 500,
+  "data_rows": 5000,
+  "eligible_assets": 785,
+  "generation_seconds_load_rank_write": 7.97103299992159,
+  "training_seconds": 0,
+  "fallbacks": 0,
+  "invalid_outputs": 0,
+  "predictions_sha256": "938c91cbbbae73e106cc9c53a2967962f03098ce1c32ab4b530cf0524b812141",
+  "script_sha256": "0aee1cbb83aea4cf6ccb01d3d6e5fda67a71ebc7b242b74e204c816df5df0c66"
+}
