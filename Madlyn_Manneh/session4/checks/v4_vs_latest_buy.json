@@ -1,0 +1,12 @@
+{
+  "comparison": "V4 (team8_v4) minus V0 (Latest buy), official set, cutoff 2021-09-01, 60 days",
+  "users": 500,
+  "buyers": 71,
+  "mean_delta_all": 0.0027898954125525196,
+  "mean_delta_buyers": 0.01964715079262338,
+  "buyers_better": 19,
+  "buyers_same": 43,
+  "buyers_worse": 9,
+  "identical_ordered_top10_all_users": 2,
+  "bench_variants_sha256": "0aee1cbb83aea4cf6ccb01d3d6e5fda67a71ebc7b242b74e204c816df5df0c66"
+}
