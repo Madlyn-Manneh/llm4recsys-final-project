@@ -93,7 +93,7 @@ Qwen3-1.7B revision `70d244cc86ccca08cf5af4e1e306ecf908b1ad5e` ran on four H100s
 
 **Rustam** froze the course inputs, executed the official Ranker and RQ2 conditions, produced the shared GPU rankings for RQ1, ran Madlyn's arms D and E, and checked the metrics and failure cases. Evidence: [[FILL: folder and commit]].
 
-AI tools: Madlyn used opencode v2.0.27 (running DeepSeek V4 Pro), and Claude (Anthropic) for planning, drafting scripts and independent re-scoring. [[FILL: Dastan's and Rustam's AI tools and versions]]
+AI tools: Madlyn used opencode v2.0.27 (running DeepSeek V4 Pro) for running prompts that were pasted in the session. [[FILL: Dastan's and Rustam's AI tools and versions]]
 
 ## References
 
