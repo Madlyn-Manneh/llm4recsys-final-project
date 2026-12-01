@@ -1,0 +1,80 @@
+{
+  "timestamp_utc": "2026-11-29T16:36:31.635967+00:00",
+  "python_version": "3.14.4",
+  "rustam_python_version": "3.11.5",
+  "gates": {
+    "official_50_protocol_hash_equal": true,
+    "official_50_protocol_no_differing_fields": true,
+    "eligible_assets_785": true,
+    "buyers_71": true,
+    "users_same_order": true,
+    "frozen_candidates_50_distinct_per_user": true,
+    "four_baselines_match_all_and_buyers_4dp": true,
+    "A_matches_all_and_buyers_4dp": true,
+    "C_matches_all_and_buyers_4dp": true,
+    "raw_matches_all_and_buyers_4dp": true
+  },
+  "candidate_order_diagnostics": {
+    "ordered_match": 481,
+    "same_set_different_order": 18,
+    "different_set": 1
+  },
+  "pipeline_hash_not_a_gate": "350165674ae34fbc8cad25051ee86eeae5930690bd96b4f6c65b6ef0af8e629d",
+  "official_50_protocol_hash": "26dcdc2dd055f396edce7ba8619e5024038e5573baf60c3a9f95b6ec307ef9ba",
+  "official_785_protocol_hash": "778210b9b4b6e02daa16cde6a4cdf99391ce5419efcb078f63766c8c73b4705c",
+  "baseline_metrics": {
+    "cbf": {
+      "users": 500,
+      "nonempty_truth_users": 71,
+      "empty_truth_users": 429,
+      "ndcg_at_10": 0.03514069545467427,
+      "ndcg_at_10_nonempty": 0.24746968630052305
+    },
+    "latest_buy": {
+      "users": 500,
+      "nonempty_truth_users": 71,
+      "empty_truth_users": 429,
+      "ndcg_at_10": 0.06422460274011026,
+      "ndcg_at_10_nonempty": 0.45228593478950885
+    },
+    "latest_buy_or_sell": {
+      "users": 500,
+      "nonempty_truth_users": 71,
+      "empty_truth_users": 429,
+      "ndcg_at_10": 0.06188902166385887,
+      "ndcg_at_10_nonempty": 0.4358381807314005
+    },
+    "popularity": {
+      "users": 500,
+      "nonempty_truth_users": 71,
+      "empty_truth_users": 429,
+      "ndcg_at_10": 0.020069146890932102,
+      "ndcg_at_10_nonempty": 0.14133202035867679
+    }
+  },
+  "arm_metrics": {
+    "A": {
+      "users": 500,
+      "nonempty_truth_users": 71,
+      "empty_truth_users": 429,
+      "ndcg_at_10": 0.03699945344764408,
+      "ndcg_at_10_nonempty": 0.2605595313214372
+    },
+    "C": {
+      "users": 500,
+      "nonempty_truth_users": 71,
+      "empty_truth_users": 429,
+      "ndcg_at_10": 0.033689532148905306,
+      "ndcg_at_10_nonempty": 0.23725022640074162
+    },
+    "raw": {
+      "users": 500,
+      "nonempty_truth_users": 71,
+      "empty_truth_users": 429,
+      "ndcg_at_10": 0.03454639494537241,
+      "ndcg_at_10_nonempty": 0.2432844714462846
+    }
+  },
+  "response_adaptation": "Private copies change protocol_hash only; all other fields verified identical.",
+  "protected_files_unchanged": true
+}
