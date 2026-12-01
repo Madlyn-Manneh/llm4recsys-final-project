@@ -6,7 +6,7 @@ Team members: Abaidullah Seikh (Dastan), Madlyn Manneh, Rustam Shangareev. Each 
 
 The LLM reranking experiments (RQ1, RQ2, RQ4) are comparisons reported in the paper, not the submitted method.
 
-Exact commit of the submission: [[FILL at freeze: commit hash]]
+Exact commit of the submission: the commit given in the team's hand-in.
 
 ## 1. Reproduce the submitted predictions
 
@@ -96,20 +96,29 @@ All arms rerank the same frozen 50 CBF candidates per user. An output that canno
 
 The instructor's reference score for the supplied Ranker is 0.0350.
 
-Reproduction commands for the GPU runs: [[FILL: Rustam - path to the pipeline and command]]
+Reproduction commands for the GPU runs: see `Rustam_Shangareev/session4/README.md` (commits `9704f1d`, `d6f4f05`). From the repository root:
 
-Repeat-first comparisons on these rankings (B1 0.0608, C+R-all 0.0594): [[FILL: Dastan - path and command]]
+```bash
+python Rustam_Shangareev/session4/reproduce.py \
+  --course-archive /path/to/FAR_Trans_FKN_Final.zip --data-dir /path/to/FAR-Trans \
+  --model-dir /path/to/Qwen3-1.7B-70d244cc --output-dir /tmp/team8-official-replay
+```
 
-Independent checks: every ranking file above was re-scored with the instructor's evaluator, with matching scores and flag counts (`Madlyn_Manneh/session4/checks/`, commit `15e43fe`).
+It needs four GPUs (CUDA 12.8, torch 2.9.1, transformers 4.57.6); `--prepare-only` verifies the inputs and freezes the candidate pool without a GPU. Results: `Rustam_Shangareev/session4/official_summary.json` and `rq4_official_summary.json`.
+
+Repeat-first comparisons on these rankings (B1 0.0608, C+R-all 0.0594): `Abaidullah_Seikh/Project/Final` (commit `0d19f57`). The plan is in `PLAN_OFFICIAL_COMPARISON.md`; run `python Abaidullah_Seikh/Project/Final/scripts/official_repeat_first.py gates`, then the same command with `finish`. Results: `Abaidullah_Seikh/Project/Final/results/official_comparison.json`. These rankings passed the starter's format check but were not run through the instructor's evaluator.
+
+Independent checks: the nine GPU ranking files in the table above were re-scored with the instructor's evaluator, with matching scores and flag counts (`Madlyn_Manneh/session4/checks/`, commit `15e43fe`). The V4 versus Latest buy paired counts are in `Madlyn_Manneh/session4/checks/v4_vs_latest_buy.json` (commit `e48b947`).
 
 ## 6. Data and privacy
 
-No credentials are stored in this repository. Files that contain customer IDs (prediction files, ranking files) are kept out of the repository. The FAR-Trans CSV files are the public dataset.
+No credentials are stored in this repository. The submitted `predictions.csv` and the GPU ranking files are kept out of the repository. `Abaidullah_Seikh/Project/Final/outputs/` does contain per-user prediction, context and response files with the pseudonymous customer IDs of the public FAR-Trans dataset; the FAR-Trans CSV files themselves are also in the repository.
 
 ## 7. Repository map
 
 | Folder | Contents |
 | --- | --- |
-| `Abaidullah_Seikh/Project/` | Dastan: Sessions 1 to 3, RQ1 (structured vs fact-preserving summaries, repeat-first rules) |
+| `Abaidullah_Seikh/Project/` | Dastan: Sessions 1 to 3, RQ1 (structured vs fact-preserving summaries, repeat-first rules); `Final/`: official repeat-first comparison |
 | `Madlyn_Manneh/` | Madlyn: Sessions 1 to 3, RQ4 (profile fields in the summary); `session4/`: submitted method, selection rule, checks |
-| `Rustam_Shangareev/` | Rustam: Sessions 2 and 3, RQ2 (raw vs summary vs template); official GPU runs [[FILL: Rustam's Session 4 folder]] |
+| `paper/` | The team paper (`team8_paper.md`) |
+| `Rustam_Shangareev/` | Rustam: Sessions 2 and 3, RQ2 (raw vs summary vs template); `session4/`: official GPU runs for RQ1, RQ2, RQ4 and the supplied Ranker |
