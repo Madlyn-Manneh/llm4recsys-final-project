@@ -1,0 +1,550 @@
+{
+  "protocol": {
+    "protocol_sha256": "350165674ae34fbc8cad25051ee86eeae5930690bd96b4f6c65b6ef0af8e629d",
+    "users_sha256": "22e733966f672916d07dcdf84820c68638419240c9ceab35b8fae146610d9393",
+    "candidate_order_sha256": "bc7e996f85ca869b6fc306dcdbd4105f74d1175fd303fa64cc19e94c397831c2",
+    "starter_protocol_hash": "26dcdc2dd055f396edce7ba8619e5024038e5573baf60c3a9f95b6ec307ef9ba",
+    "contexts_sha256": "00eee476a1bdd4917a91b979060255dfe24b25a37a61db8bdc6f8364c5306164",
+    "input_bundle_sha256": "1a0a9a9a0b5cca63fabfb0a69270005283308d3d583bcd695ed6976b27350307",
+    "cutoff": "2021-09-01",
+    "end_exclusive": "2021-10-31",
+    "horizon_days": 60,
+    "user_count": 500,
+    "eligible_assets": 785,
+    "candidate_count": 50,
+    "python_hash_seed": "0",
+    "source_sha256": {
+      "transactions.csv": "358871fa1311a802799df86e56c3d633513566965b01412d058e0f8fbe6cd54b",
+      "asset_information.csv": "33f9897b14087068fba53a0bc9e24a0031b096bd3ad3e977e534153f29b7a590",
+      "customer_information.csv": "c4ad52ebca90e32bf3df5eb64f362b7a3437b77d978b22627cc46927fe7064af",
+      "close_prices.csv": "6ba1fe8390b31dfb3ab4e3e824910f9e8da4684cb6074cdb82eb6422a323656d"
+    },
+    "candidate_order_definition": "official user order; comma-separated ordered ISINs; LF between users, no trailing LF",
+    "prepare_seconds": 6.803280059248209,
+    "code_sha256": {
+      "official/far_trans_llm_baselines/data_adapter.py": "54bab0b40873468960b5f6dd1edd973527ef6198455382881430d3bc103c7b93",
+      "official/far_trans_llm_baselines/encoder.py": "abfc9c9d4f65ede71cbc30d1d13594e33dd27d276103d4577db40809fa90aedd",
+      "official/far_trans_llm_baselines/ranker.py": "7c6b81794f7da10aab053074d86525b63d64aef10a08ff54ff5b6b8fa5de9f24",
+      "official/far_trans_llm_baselines/runtime.py": "b807167090355b342bcab54bf39fed6c5a40bf7b74ffd7f1027768490333e5fd",
+      "official/far_trans_llm_baselines/test_encoder.py": "f55a6c0dffc1e4e4a893b1a3737c8cc094cc5264a9962434b630900e52d3afe2",
+      "official/far_trans_llm_baselines/test_ranker.py": "05fc614297b96dadccc8d1ba8bb59a96067b04b380e5ed598870627f36d98803",
+      "official/far_trans_starter/extensions.py": "c80ddbe27846d2f0ca49ce4a66365f4951db2a226b141f5ce1b3b3fdc94114a9",
+      "official/far_trans_starter/starter.py": "c19b21adeb824737d09835fb5b8818e2d310fee83e5af909eaf8897ea1705b24",
+      "official/far_trans_starter/test_starter.py": "e813a29275ef59bff57c29dee78f5281f865fd86d40dc759b5324929c09186fa",
+      "official/fkn_final_evaluate.py": "f1d0db35c230da6630ed66a3005d1c8efd47f5bc0c5c2a2b41cbace205f76e1e",
+      "sources/dastan_fact_preserving.py": "0df30c0e913209daa7ce823e0c0f7569f16ca3059a7bfe4a57bd853792f28ada",
+      "sources/dastan_structured.py": "85328db5d618b03a19287a59a853444f7a2e60885247c0d495a46f47a23667da",
+      "sources/shared_rerank.py": "d7a34c1f9f715d7437ca5b2cc7989dbff12348602495b8a427cf8e56fa7007ba"
+    },
+    "team_source": {
+      "commit": "c0ccb7aded1da21b0e4e77e08b7878ee48e4b4cd",
+      "path": "Abaidullah_Seikh/Project/Session 3"
+    }
+  },
+  "excluded_rows": {
+    "reconstructed_initial_position_rows": 38019
+  },
+  "official_users": 500,
+  "users_with_eligible_future_buys": 71,
+  "metrics": {
+    "popularity": {
+      "users": 500,
+      "nonempty_truth_users": 71,
+      "empty_truth_users": 429,
+      "ndcg_at_10": 0.0200691468909321,
+      "ndcg_at_10_nonempty": 0.14133202035867676,
+      "fallbacks": 0,
+      "fallbacks_buyers": 0,
+      "repairs": 0,
+      "context_limit_errors": 0,
+      "equal_cbf_top10": 0
+    },
+    "cbf": {
+      "users": 500,
+      "nonempty_truth_users": 71,
+      "empty_truth_users": 429,
+      "ndcg_at_10": 0.03514069545467428,
+      "ndcg_at_10_nonempty": 0.2474696863005231,
+      "fallbacks": 0,
+      "fallbacks_buyers": 0,
+      "repairs": 0,
+      "context_limit_errors": 0,
+      "equal_cbf_top10": 500
+    },
+    "latest_buy": {
+      "users": 500,
+      "nonempty_truth_users": 71,
+      "empty_truth_users": 429,
+      "ndcg_at_10": 0.06422460274011026,
+      "ndcg_at_10_nonempty": 0.45228593478950885,
+      "fallbacks": 0,
+      "fallbacks_buyers": 0,
+      "repairs": 0,
+      "context_limit_errors": 0,
+      "equal_cbf_top10": 0
+    },
+    "latest_buy_or_sell": {
+      "users": 500,
+      "nonempty_truth_users": 71,
+      "empty_truth_users": 429,
+      "ndcg_at_10": 0.06188902166385888,
+      "ndcg_at_10_nonempty": 0.4358381807314005,
+      "fallbacks": 0,
+      "fallbacks_buyers": 0,
+      "repairs": 0,
+      "context_limit_errors": 0,
+      "equal_cbf_top10": 0
+    },
+    "raw_history": {
+      "users": 500,
+      "nonempty_truth_users": 71,
+      "empty_truth_users": 429,
+      "ndcg_at_10": 0.03454639494537241,
+      "ndcg_at_10_nonempty": 0.2432844714462846,
+      "fallbacks": 2,
+      "fallbacks_buyers": 1,
+      "repairs": 0,
+      "context_limit_errors": 0,
+      "equal_cbf_top10": 202
+    },
+    "structured_history": {
+      "users": 500,
+      "nonempty_truth_users": 71,
+      "empty_truth_users": 429,
+      "ndcg_at_10": 0.03699945344764408,
+      "ndcg_at_10_nonempty": 0.2605595313214372,
+      "fallbacks": 4,
+      "fallbacks_buyers": 0,
+      "repairs": 1,
+      "context_limit_errors": 0,
+      "equal_cbf_top10": 258
+    },
+    "qwen_summary": {
+      "users": 500,
+      "nonempty_truth_users": 71,
+      "empty_truth_users": 429,
+      "ndcg_at_10": 0.03568369784167546,
+      "ndcg_at_10_nonempty": 0.2512936467723624,
+      "fallbacks": 1,
+      "fallbacks_buyers": 0,
+      "repairs": 2,
+      "context_limit_errors": 0,
+      "equal_cbf_top10": 112
+    },
+    "template_summary": {
+      "users": 500,
+      "nonempty_truth_users": 71,
+      "empty_truth_users": 429,
+      "ndcg_at_10": 0.03351980172108056,
+      "ndcg_at_10_nonempty": 0.23605494169775043,
+      "fallbacks": 1,
+      "fallbacks_buyers": 0,
+      "repairs": 0,
+      "context_limit_errors": 0,
+      "equal_cbf_top10": 244
+    },
+    "fact_preserving_summary": {
+      "users": 500,
+      "nonempty_truth_users": 71,
+      "empty_truth_users": 429,
+      "ndcg_at_10": 0.03368953214890531,
+      "ndcg_at_10_nonempty": 0.23725022640074164,
+      "fallbacks": 2,
+      "fallbacks_buyers": 0,
+      "repairs": 7,
+      "context_limit_errors": 0,
+      "equal_cbf_top10": 97
+    },
+    "course_ranker": {
+      "users": 500,
+      "nonempty_truth_users": 71,
+      "empty_truth_users": 429,
+      "ndcg_at_10": 0.03373011095493412,
+      "ndcg_at_10_nonempty": 0.2375359926403811,
+      "fallbacks": 133,
+      "fallbacks_buyers": 42,
+      "repairs": 0,
+      "context_limit_errors": 7,
+      "equal_cbf_top10": 139
+    },
+    "course_ranker_shuffled": {
+      "users": 500,
+      "nonempty_truth_users": 71,
+      "empty_truth_users": 429,
+      "ndcg_at_10": 0.027778238687203926,
+      "ndcg_at_10_nonempty": 0.19562139920566146,
+      "fallbacks": 139,
+      "fallbacks_buyers": 43,
+      "repairs": 0,
+      "context_limit_errors": 7,
+      "equal_cbf_top10": 139
+    }
+  },
+  "paired": {
+    "qwen_summary_minus_raw_history": {
+      "all": {
+        "n": 500,
+        "mean_delta": 0.001137302896303041,
+        "wins": 8,
+        "ties": 484,
+        "losses": 8
+      },
+      "buyers": {
+        "n": 71,
+        "mean_delta": 0.008009175326077755,
+        "wins": 8,
+        "ties": 55,
+        "losses": 8
+      },
+      "sparse_1_to_5_buys": {
+        "n": 341,
+        "mean_delta": -0.000640491017062065,
+        "wins": 1,
+        "ties": 338,
+        "losses": 2
+      }
+    },
+    "template_summary_minus_raw_history": {
+      "all": {
+        "n": 500,
+        "mean_delta": -0.0010265932242918515,
+        "wins": 5,
+        "ties": 489,
+        "losses": 6
+      },
+      "buyers": {
+        "n": 71,
+        "mean_delta": -0.0072295297485341645,
+        "wins": 5,
+        "ties": 60,
+        "losses": 6
+      },
+      "sparse_1_to_5_buys": {
+        "n": 341,
+        "mean_delta": -0.002059834544756234,
+        "wins": 0,
+        "ties": 339,
+        "losses": 2
+      }
+    },
+    "qwen_summary_minus_template_summary": {
+      "all": {
+        "n": 500,
+        "mean_delta": 0.0021638961205948924,
+        "wins": 8,
+        "ties": 484,
+        "losses": 8
+      },
+      "buyers": {
+        "n": 71,
+        "mean_delta": 0.015238705074611919,
+        "wins": 8,
+        "ties": 55,
+        "losses": 8
+      },
+      "sparse_1_to_5_buys": {
+        "n": 341,
+        "mean_delta": 0.001419343527694169,
+        "wins": 2,
+        "ties": 338,
+        "losses": 1
+      }
+    },
+    "fact_preserving_summary_minus_structured_history": {
+      "all": {
+        "n": 500,
+        "mean_delta": -0.0033099212987387733,
+        "wins": 4,
+        "ties": 490,
+        "losses": 6
+      },
+      "buyers": {
+        "n": 71,
+        "mean_delta": -0.02330930492069559,
+        "wins": 4,
+        "ties": 61,
+        "losses": 6
+      },
+      "sparse_1_to_5_buys": {
+        "n": 341,
+        "mean_delta": -0.0009775171065493646,
+        "wins": 0,
+        "ties": 340,
+        "losses": 1
+      }
+    },
+    "raw_history_minus_course_ranker": {
+      "all": {
+        "n": 500,
+        "mean_delta": 0.0008162839904383,
+        "wins": 10,
+        "ties": 483,
+        "losses": 7
+      },
+      "buyers": {
+        "n": 71,
+        "mean_delta": 0.005748478805903521,
+        "wins": 10,
+        "ties": 54,
+        "losses": 7
+      },
+      "sparse_1_to_5_buys": {
+        "n": 341,
+        "mean_delta": 0.0052276820697245785,
+        "wins": 5,
+        "ties": 336,
+        "losses": 0
+      }
+    },
+    "qwen_summary_minus_cbf": {
+      "all": {
+        "n": 500,
+        "mean_delta": 0.0005430023870011819,
+        "wins": 11,
+        "ties": 485,
+        "losses": 4
+      },
+      "buyers": {
+        "n": 71,
+        "mean_delta": 0.003823960471839309,
+        "wins": 11,
+        "ties": 56,
+        "losses": 4
+      },
+      "sparse_1_to_5_buys": {
+        "n": 341,
+        "mean_delta": 0.0007538528965718499,
+        "wins": 3,
+        "ties": 337,
+        "losses": 1
+      }
+    },
+    "course_ranker_shuffled_minus_course_ranker": {
+      "all": {
+        "n": 500,
+        "mean_delta": -0.005951872267730189,
+        "wins": 2,
+        "ties": 487,
+        "losses": 11
+      },
+      "buyers": {
+        "n": 71,
+        "mean_delta": -0.04191459343471964,
+        "wins": 2,
+        "ties": 58,
+        "losses": 11
+      },
+      "sparse_1_to_5_buys": {
+        "n": 341,
+        "mean_delta": -0.0035289672752264797,
+        "wins": 1,
+        "ties": 336,
+        "losses": 4
+      }
+    }
+  },
+  "candidate_coverage": {
+    "buyers_with_reachable_target": 35,
+    "buyers_without_reachable_target": 36,
+    "reachable_distinct_user_asset_targets": 49,
+    "total_distinct_user_asset_targets": 172,
+    "oracle_ndcg_at_10": 0.05949707460358553,
+    "oracle_ndcg_at_10_buyers": 0.41899348312384177
+  },
+  "course_ranker_position_control": {
+    "both_ranker_outputs_valid": 309,
+    "original_ranks_presented_first_at_one": 150,
+    "shuffled_ranks_presented_first_at_one": 34,
+    "shuffled_ranks_original_cbf_first_at_one": 110,
+    "shuffled_first_differs_from_original": 276
+  },
+  "summary_exact_isin_audit": {
+    "qwen_summary": {
+      "visible_isin_mentions_possible": 1802,
+      "exact_visible_isin_mentions_kept": 202,
+      "summaries_with_any_visible_isin": 141,
+      "summaries_with_all_visible_isins": 118,
+      "summaries_with_out_of_input_isin_like_string": 0,
+      "empty_summaries": 0,
+      "hit_token_cap": 5
+    },
+    "fact_preserving_summary": {
+      "visible_isin_mentions_possible": 1802,
+      "exact_visible_isin_mentions_kept": 1029,
+      "summaries_with_any_visible_isin": 465,
+      "summaries_with_all_visible_isins": 372,
+      "summaries_with_out_of_input_isin_like_string": 1,
+      "empty_summaries": 0,
+      "hit_token_cap": 128
+    }
+  },
+  "failure_case": {
+    "kind": "One reachable target lost rank after summarization",
+    "target_count": 1,
+    "target_count_in_pool": 1,
+    "ranks_of_hits": {
+      "cbf": [
+        2
+      ],
+      "raw_history": [
+        3
+      ],
+      "qwen_summary": [],
+      "template_summary": [
+        3
+      ],
+      "course_ranker": [
+        2
+      ]
+    },
+    "ndcg_at_10": {
+      "cbf": 0.6309297535714575,
+      "raw_history": 0.5,
+      "qwen_summary": 0.0,
+      "template_summary": 0.5,
+      "course_ranker": 0.6309297535714575
+    },
+    "fallback": {
+      "raw_history": false,
+      "qwen_summary": false,
+      "template_summary": false,
+      "course_ranker": true
+    },
+    "visible_history_isins": 5,
+    "exact_isins_kept_in_qwen_summary": 2
+  },
+  "model": {
+    "model": "Qwen/Qwen3-1.7B",
+    "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+    "weight_sha256": {
+      "model-00001-of-00002.safetensors": "169ad53ec313c3a34b06c0809216e4fc072cce444a5d4ff2b59690d064130ed5",
+      "model-00002-of-00002.safetensors": "912becff8d60672aa8628ef08c05898d9adf17c2ad4ae3caf99b065622fdeff9",
+      "tokenizer.json": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4"
+    },
+    "dtype": "torch.float32",
+    "attention": "sdpa",
+    "tf32": false,
+    "seed": 0,
+    "thinking": false,
+    "do_sample": false,
+    "cache_hits": 0,
+    "batch_size": 8,
+    "context_limit": 8192,
+    "summary_new_token_limit": 120,
+    "rank_new_token_limit": 60,
+    "provided_rank_new_token_limit": 512,
+    "physical_gpus": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "gpu_type": "NVIDIA H100 80GB HBM3",
+    "torch": "2.9.1+cu128",
+    "torch_cuda": "12.8",
+    "transformers": "4.57.6",
+    "python": "3.11.5",
+    "model_load_seconds": 15.759743147995323
+  },
+  "stage_timings": {
+    "raw_history": {
+      "requests": 500,
+      "max_new_tokens": 60,
+      "wall_seconds": 63.69042805861682,
+      "input_tokens": 952088,
+      "output_tokens": 18820,
+      "token_cap_count": 0,
+      "context_limit_errors": 0
+    },
+    "structured_history": {
+      "requests": 500,
+      "max_new_tokens": 60,
+      "wall_seconds": 58.75037159398198,
+      "input_tokens": 978853,
+      "output_tokens": 18272,
+      "token_cap_count": 0,
+      "context_limit_errors": 0
+    },
+    "qwen_summary_generation": {
+      "requests": 500,
+      "max_new_tokens": 120,
+      "wall_seconds": 150.40251241391525,
+      "input_tokens": 133402,
+      "output_tokens": 35796,
+      "token_cap_count": 5,
+      "context_limit_errors": 0
+    },
+    "qwen_summary": {
+      "requests": 500,
+      "max_new_tokens": 60,
+      "wall_seconds": 63.25833943579346,
+      "input_tokens": 899990,
+      "output_tokens": 19224,
+      "token_cap_count": 0,
+      "context_limit_errors": 0
+    },
+    "template_summary_generation": {
+      "requests": 0,
+      "wall_seconds": 0.39979843934997916
+    },
+    "template_summary": {
+      "requests": 500,
+      "max_new_tokens": 60,
+      "wall_seconds": 57.54607223207131,
+      "input_tokens": 905004,
+      "output_tokens": 18470,
+      "token_cap_count": 0,
+      "context_limit_errors": 0
+    },
+    "fact_preserving_summary_generation": {
+      "requests": 500,
+      "max_new_tokens": 120,
+      "wall_seconds": 183.16023218026385,
+      "input_tokens": 160402,
+      "output_tokens": 45073,
+      "token_cap_count": 128,
+      "context_limit_errors": 0
+    },
+    "fact_preserving_summary": {
+      "requests": 500,
+      "max_new_tokens": 60,
+      "wall_seconds": 55.99283757805824,
+      "input_tokens": 909497,
+      "output_tokens": 19000,
+      "token_cap_count": 0,
+      "context_limit_errors": 0
+    },
+    "course_ranker": {
+      "requests": 500,
+      "max_new_tokens": 512,
+      "wall_seconds": 261.8870985470712,
+      "input_tokens": 2590631,
+      "output_tokens": 69948,
+      "token_cap_count": 0,
+      "context_limit_errors": 7
+    },
+    "course_ranker_shuffled": {
+      "requests": 500,
+      "max_new_tokens": 512,
+      "wall_seconds": 263.1138213048689,
+      "input_tokens": 2590631,
+      "output_tokens": 69467,
+      "token_cap_count": 0,
+      "context_limit_errors": 7
+    }
+  },
+  "validation": {
+    "official_evaluator_cli_raw_history": {
+      "users": 500,
+      "nonempty_truth_users": 71,
+      "empty_truth_users": 429,
+      "ndcg_at_10": 0.03454639494537241,
+      "ndcg_at_10_nonempty": 0.2432844714462846
+    },
+    "submission_format_checked_for_each_ranker": true,
+    "history_only_before_cutoff": true,
+    "classical_context_identical_to_inference": true,
+    "inference_finished_before_official_scoring": true,
+    "planned_comparisons_only": true
+  }
+}

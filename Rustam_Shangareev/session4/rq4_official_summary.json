@@ -1,0 +1,184 @@
+{
+  "users": 500,
+  "buyers": 71,
+  "cutoff": "2021-09-01",
+  "end_exclusive": "2021-10-31",
+  "candidate_count": 50,
+  "official_protocol_sha256": "350165674ae34fbc8cad25051ee86eeae5930690bd96b4f6c65b6ef0af8e629d",
+  "users_sha256": "22e733966f672916d07dcdf84820c68638419240c9ceab35b8fae146610d9393",
+  "python_hash_seed": "0",
+  "contexts_sha256": "00eee476a1bdd4917a91b979060255dfe24b25a37a61db8bdc6f8364c5306164",
+  "candidate_order_sha256": "bc7e996f85ca869b6fc306dcdbd4105f74d1175fd303fa64cc19e94c397831c2",
+  "c_rankings_sha256": "25a9285b450f96545924fe975e3653453f2cb66236950d318aa470cc0a81ba2c",
+  "rankings_sha256": {
+    "d_profile": "32ddfd455d8f785f4a7bafc2d6cfed281e115930b0cfd74abf32ec755b7082c3",
+    "e_shuffled_profile": "51a4bd94db9cbf13054eb5d9caeb748b9e21153a4eadaeb45794dd6dfb2b0306"
+  },
+  "prompt_source_sha256": {
+    "D": "d7a34c1f9f715d7437ca5b2cc7989dbff12348602495b8a427cf8e56fa7007ba",
+    "E": "7d31585f30aa14d3bf648b856f39ba8499e97389c58cf204bbc47becf390d869"
+  },
+  "inference_end_utc": "2026-11-29T19:06:10Z",
+  "physical_gpu_layout_matches_c": true,
+  "model": {
+    "model": "Qwen/Qwen3-1.7B",
+    "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+    "weight_sha256": {
+      "model-00001-of-00002.safetensors": "169ad53ec313c3a34b06c0809216e4fc072cce444a5d4ff2b59690d064130ed5",
+      "model-00002-of-00002.safetensors": "912becff8d60672aa8628ef08c05898d9adf17c2ad4ae3caf99b065622fdeff9",
+      "tokenizer.json": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4"
+    },
+    "dtype": "torch.float32",
+    "attention": "sdpa",
+    "tf32": false,
+    "seed": 0,
+    "thinking": false,
+    "do_sample": false,
+    "cache_hits": 0,
+    "batch_size": 8,
+    "context_limit": 8192,
+    "summary_new_token_limit": 120,
+    "rank_new_token_limit": 60,
+    "provided_rank_new_token_limit": 512,
+    "physical_gpus": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "gpu_type": "NVIDIA H100 80GB HBM3",
+    "torch": "2.9.1+cu128",
+    "torch_cuda": "12.8",
+    "transformers": "4.57.6",
+    "python": "3.11.5",
+    "model_load_seconds": 19.736407515127212
+  },
+  "metrics": {
+    "qwen_summary": {
+      "users": 500,
+      "nonempty_truth_users": 71,
+      "empty_truth_users": 429,
+      "ndcg_at_10": 0.03568369784167546,
+      "ndcg_at_10_nonempty": 0.2512936467723624,
+      "fallbacks": 1,
+      "repairs": 2,
+      "context_limit_errors": 0,
+      "fallbacks_buyers": 0
+    },
+    "d_profile": {
+      "users": 500,
+      "nonempty_truth_users": 71,
+      "empty_truth_users": 429,
+      "ndcg_at_10": 0.03642325144172996,
+      "ndcg_at_10_nonempty": 0.2565017707164082,
+      "fallbacks": 1,
+      "repairs": 0,
+      "context_limit_errors": 0,
+      "fallbacks_buyers": 0
+    },
+    "e_shuffled_profile": {
+      "users": 500,
+      "nonempty_truth_users": 71,
+      "empty_truth_users": 429,
+      "ndcg_at_10": 0.033608170725989,
+      "ndcg_at_10_nonempty": 0.23667725863372535,
+      "fallbacks": 3,
+      "repairs": 0,
+      "context_limit_errors": 0,
+      "fallbacks_buyers": 0
+    }
+  },
+  "paired": {
+    "D_minus_C": {
+      "all": {
+        "users": 500,
+        "mean_delta": 0.0007395536000545038,
+        "wins": 9,
+        "ties": 484,
+        "losses": 7
+      },
+      "buyers": {
+        "users": 71,
+        "mean_delta": 0.005208123944045801,
+        "wins": 9,
+        "ties": 55,
+        "losses": 7
+      },
+      "identical_ordered_top10": 152,
+      "identical_ordered_top10_buyers": 21
+    },
+    "E_minus_D": {
+      "all": {
+        "users": 500,
+        "mean_delta": -0.0028150807157409593,
+        "wins": 4,
+        "ties": 491,
+        "losses": 5
+      },
+      "buyers": {
+        "users": 71,
+        "mean_delta": -0.019824512082682814,
+        "wins": 4,
+        "ties": 62,
+        "losses": 5
+      },
+      "identical_ordered_top10": 274,
+      "identical_ordered_top10_buyers": 41
+    }
+  },
+  "profile_accounting": {
+    "unavailable_at_cutoff": 56,
+    "profiles_permuted": 444,
+    "e_prompt_different_from_d": 379,
+    "e_prompt_identical_to_d": 121,
+    "shuffle_seed": 0,
+    "shuffle_map_sha256": "91990b9d545f00042aebbf2c0d6d41f108bc7028334c5ff3dde589ac5286d77e",
+    "profile_rule": "latest row strictly before cutoff and questionnaire date strictly before cutoff",
+    "identical_prompt_but_different_top10": 0
+  },
+  "stage_timings": {
+    "d_profile_generation": {
+      "requests": 500,
+      "max_new_tokens": 120,
+      "wall_seconds": 182.77688107499853,
+      "input_tokens": 152987,
+      "output_tokens": 51404,
+      "token_cap_count": 79,
+      "context_limit_errors": 0
+    },
+    "d_profile": {
+      "requests": 500,
+      "max_new_tokens": 60,
+      "wall_seconds": 56.47080089896917,
+      "input_tokens": 915739,
+      "output_tokens": 19091,
+      "token_cap_count": 0,
+      "context_limit_errors": 0
+    },
+    "e_shuffled_profile_generation": {
+      "requests": 500,
+      "max_new_tokens": 120,
+      "wall_seconds": 183.00788966333494,
+      "input_tokens": 152987,
+      "output_tokens": 51267,
+      "token_cap_count": 82,
+      "context_limit_errors": 0
+    },
+    "e_shuffled_profile": {
+      "requests": 500,
+      "max_new_tokens": 60,
+      "wall_seconds": 74.46621861169115,
+      "input_tokens": 915603,
+      "output_tokens": 19138,
+      "token_cap_count": 0,
+      "context_limit_errors": 0
+    }
+  },
+  "validation": {
+    "official_evaluator_methods": [
+      "d_profile",
+      "e_shuffled_profile"
+    ],
+    "archived_c_score_matches": true
+  }
+}
