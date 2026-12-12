@@ -3,3 +3,20 @@ __pycache__/
 *.pyc
 data/
 .env
+
+# Final comparisons: publish aggregate reports and scripts only.
+/Abaidullah_Seikh/Project/Final/outputs/
+/Abaidullah_Seikh/Project/Final/Rustam/
+/Abaidullah_Seikh/Project/Final/Final paper work/
+/Abaidullah_Seikh/Project/Final/**/*.csv
+/Abaidullah_Seikh/Project/Final/**/*.jsonl
+/Abaidullah_Seikh/Project/Final/**/*.zip
+/Abaidullah_Seikh/Project/Final/**/*.log
+/Abaidullah_Seikh/Project/Final433/outputs/
+/Abaidullah_Seikh/Project/Final433/Rustam/
+/Abaidullah_Seikh/Project/Final433/**/*.csv
+/Abaidullah_Seikh/Project/Final433/**/*.jsonl
+/Abaidullah_Seikh/Project/Final433/**/*.zip
+/Abaidullah_Seikh/Project/Final433/**/*.log
+/Abaidullah_Seikh/Project/FAR_Trans_GSB_FKN_Final_433_v2/
+/Abaidullah_Seikh/Project/FAR_Trans_GSB_FKN_Final_433_v2.zip
