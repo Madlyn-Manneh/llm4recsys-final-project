@@ -1,0 +1,435 @@
+{
+  "status": "completed_fixed_comparison",
+  "comparison_only": true,
+  "timestamp_utc": "2026-12-12T17:14:12.435126+00:00",
+  "users": 433,
+  "nonempty_truth_users": 433,
+  "eligible_assets": 785,
+  "cutoff": "2021-09-01",
+  "horizon_days": 60,
+  "rule": "unchanged V2",
+  "method_aliases": {
+    "B1": "A+R-all"
+  },
+  "methods": {
+    "A": {
+      "label": "A",
+      "starter_ndcg_at_10": 0.18959415993213435,
+      "evaluator_ndcg_at_10": 0.18959415993213435,
+      "evaluator_equals_starter_full_precision": true,
+      "rule_seconds": null,
+      "prediction_rows": 4330,
+      "prediction_sha256": "7c8e861e2e38b5b4031897cef801158531f1c1d99119a6424ea243fe521022bc",
+      "scope": "within the 50 candidates"
+    },
+    "C": {
+      "label": "C",
+      "starter_ndcg_at_10": 0.18996035498425778,
+      "evaluator_ndcg_at_10": 0.18996035498425778,
+      "evaluator_equals_starter_full_precision": true,
+      "rule_seconds": null,
+      "prediction_rows": 4330,
+      "prediction_sha256": "4c977378d5bccf22e01714afaf27fb6495e724e5767afede0c7e89a0659a6cf7",
+      "scope": "within the 50 candidates"
+    },
+    "cbf": {
+      "label": "CBF",
+      "starter_ndcg_at_10": 0.19189156453440592,
+      "evaluator_ndcg_at_10": 0.19189156453440592,
+      "evaluator_equals_starter_full_precision": true,
+      "rule_seconds": null,
+      "prediction_rows": 4330,
+      "prediction_sha256": "70be2531fb0968d1708f498061913f48c7ef30826ecace8a81f08c209007bb69",
+      "scope": "all eligible assets"
+    },
+    "latest_buy": {
+      "label": "Latest buy",
+      "starter_ndcg_at_10": 0.5017324973355878,
+      "evaluator_ndcg_at_10": 0.5017324973355878,
+      "evaluator_equals_starter_full_precision": true,
+      "rule_seconds": null,
+      "prediction_rows": 4330,
+      "prediction_sha256": "644308772cabdaa5f488fcd80222f332e649586836a0fc6b790010a472dfc94e",
+      "scope": "all eligible assets"
+    },
+    "latest_buy_or_sell": {
+      "label": "Latest buy or sell",
+      "starter_ndcg_at_10": 0.4875304836369749,
+      "evaluator_ndcg_at_10": 0.4875304836369749,
+      "evaluator_equals_starter_full_precision": true,
+      "rule_seconds": null,
+      "prediction_rows": 4330,
+      "prediction_sha256": "0961c261b98622bd26e66d32a18f6911e9035cee1702fd07c7b531d670a661e8",
+      "scope": "all eligible assets"
+    },
+    "popularity": {
+      "label": "Popularity",
+      "starter_ndcg_at_10": 0.21638089490466908,
+      "evaluator_ndcg_at_10": 0.21638089490466908,
+      "evaluator_equals_starter_full_precision": true,
+      "rule_seconds": null,
+      "prediction_rows": 4330,
+      "prediction_sha256": "1845005d4561a916718f9f5bc95b012036238436e992af2459161e3b42b54479",
+      "scope": "all eligible assets"
+    },
+    "A+R": {
+      "label": "A+R",
+      "starter_ndcg_at_10": 0.28045870080325197,
+      "evaluator_ndcg_at_10": 0.28045870080325197,
+      "evaluator_equals_starter_full_precision": true,
+      "rule_seconds": 0.015467543998965994,
+      "prediction_rows": 4330,
+      "prediction_sha256": "cec6b60a2a9be018d4fba609dfc0a4555f854feb96a10af19ea8ff1c82c3fa36",
+      "scope": "within the 50 candidates"
+    },
+    "C+R": {
+      "label": "C+R",
+      "starter_ndcg_at_10": 0.28085405013761494,
+      "evaluator_ndcg_at_10": 0.28085405013761494,
+      "evaluator_equals_starter_full_precision": true,
+      "rule_seconds": 0.015140695999434683,
+      "prediction_rows": 4330,
+      "prediction_sha256": "f196ce8bd017eabd5b7f8dcf7254df5d7fce463c06fdf4a65154d08a356c246f",
+      "scope": "within the 50 candidates"
+    },
+    "B1": {
+      "label": "B1",
+      "starter_ndcg_at_10": 0.4741537688035848,
+      "evaluator_ndcg_at_10": 0.4741537688035848,
+      "evaluator_equals_starter_full_precision": true,
+      "rule_seconds": 0.16397014799440512,
+      "prediction_rows": 4330,
+      "prediction_sha256": "83031b4935ea23619ac0f07bf56d541851c7a718007811ce2039099c34a1ec72",
+      "scope": "ranks outside the 50 candidates"
+    },
+    "C+R-all": {
+      "label": "C+R-all",
+      "starter_ndcg_at_10": 0.4730704166278615,
+      "evaluator_ndcg_at_10": 0.4730704166278615,
+      "evaluator_equals_starter_full_precision": true,
+      "rule_seconds": 0.16305912100506248,
+      "prediction_rows": 4330,
+      "prediction_sha256": "502d6b9031b7a9f4364341350b141afdf2111c424e59fa7bffbbcfc60fb968ba",
+      "scope": "ranks outside the 50 candidates"
+    },
+    "CBF+R-all": {
+      "label": "CBF+R-all",
+      "starter_ndcg_at_10": 0.47622075950657444,
+      "evaluator_ndcg_at_10": 0.47622075950657444,
+      "evaluator_equals_starter_full_precision": true,
+      "rule_seconds": 0.1578921390027972,
+      "prediction_rows": 4330,
+      "prediction_sha256": "b4d0f1709a0dbd6497f446451198ac492e7785a4d2c3625fcc0bc3b006ebbb00",
+      "scope": "all eligible assets, plain CBF order"
+    }
+  },
+  "paired_all_users": {
+    "A+R vs A": {
+      "better": 201,
+      "same": 199,
+      "worse": 33
+    },
+    "C+R vs C": {
+      "better": 200,
+      "same": 198,
+      "worse": 35
+    },
+    "B1 vs A": {
+      "better": 352,
+      "same": 57,
+      "worse": 24
+    },
+    "C+R-all vs C": {
+      "better": 354,
+      "same": 52,
+      "worse": 27
+    },
+    "B1 vs CBF+R-all": {
+      "better": 3,
+      "same": 423,
+      "worse": 7
+    },
+    "B1 vs Latest buy": {
+      "better": 165,
+      "same": 65,
+      "worse": 203
+    }
+  },
+  "paired_equality": "Exact score equality, all 433 users; no significance tests",
+  "repeat_coverage": {
+    "users_with_repeat_purchase": 397,
+    "repeat_user_asset_pairs": 1638,
+    "repeat_user_asset_pairs_inside_frozen50": 495,
+    "users_with_repeat_purchase_inside_frozen50": 263
+  },
+  "rule_runtime_seconds_total": 0.5155296480006655,
+  "timing_scope": "Rule calls only over 433 users per method; excludes preparation and scoring",
+  "checks": {
+    "score_gates_4dp": {
+      "A": true,
+      "C": true,
+      "cbf": true,
+      "latest_buy": true,
+      "latest_buy_or_sell": true,
+      "popularity": true
+    },
+    "scores": {
+      "A": 0.18959415993213435,
+      "C": 0.18996035498425778,
+      "cbf": 0.19189156453440592,
+      "latest_buy": 0.5017324973355878,
+      "latest_buy_or_sell": 0.4875304836369749,
+      "popularity": 0.21638089490466908
+    },
+    "candidate_diagnostics": {
+      "candidate_count_50": {
+        "matching_users": 421,
+        "users": 433
+      },
+      "all_eligible_first50": {
+        "matching_users": 421,
+        "users": 433
+      }
+    },
+    "protocol_equal": true
+  },
+  "protected_inputs_unchanged": true,
+  "input_sha256": {
+    "/home/dastan/Recommender Systems/Abaidullah_Seikh/Project/Final/Final433/Rustam/rankings_433/course_ranker_rankings.jsonl": "953e164cda11402a2cc977175d2a9e964a053e562de9453a42a0c2926f06b4a8",
+    "/home/dastan/Recommender Systems/Abaidullah_Seikh/Project/Final/Final433/Rustam/rankings_433/model.json": "4d32cddeaf0a250e7707f45b67ae709818250242be101d5ff5d156f7cf0c6338",
+    "/home/dastan/Recommender Systems/Abaidullah_Seikh/Project/Final/Final433/Rustam/rankings_433/structured_history_rankings.jsonl": "5a6dda96bf5092b4d79c97ac65fb3acebdf410187105691cbb605c4da31e5900",
+    "/home/dastan/Recommender Systems/Abaidullah_Seikh/Project/Final/Final433/Rustam/rankings_433/template_summary_rankings.jsonl": "e3244057c9f95447cd02e9d64ad011a71f4aee8cf611e0ae2aeeb307fdee8154",
+    "/home/dastan/Recommender Systems/Abaidullah_Seikh/Project/Final/Final433/Rustam/rankings_433/starter_protocol.json": "ccf555b7c3e03f35d8911fb9eb29d56d3e66800704eee62692d4890ed2362f53",
+    "/home/dastan/Recommender Systems/Abaidullah_Seikh/Project/Final/Final433/Rustam/rankings_433/candidate_order.jsonl": "5258d551f007608a794874b169d3cfcb84f0117e67b217803270c8af255d058e",
+    "/home/dastan/Recommender Systems/Abaidullah_Seikh/Project/Final/Final433/Rustam/rankings_433/users.txt": "eaf915bb84a1c9753164745544a62c3e555fbf45f992a9d002f6b4e84a8a000a",
+    "/home/dastan/Recommender Systems/Abaidullah_Seikh/Project/Final/Final433/Rustam/rankings_433/README.md": "3fcc5a1343280bde19faab324b3b9cf0cdf01af8b88c19d69c401c5498e7b836",
+    "/home/dastan/Recommender Systems/Abaidullah_Seikh/Project/Final/Final433/Rustam/rankings_433/stage_timings.json": "26330c9e22771933f7159a1a8787009b45ce6bc939eedafd54c56aa996f2303b",
+    "/home/dastan/Recommender Systems/Abaidullah_Seikh/Project/Final/Final433/Rustam/rankings_433/e_shuffled_profile_rankings.jsonl": "11b5f5e19a9b7738c10d8f5a603226535521c8333ff3d060394123b2dd34fb44",
+    "/home/dastan/Recommender Systems/Abaidullah_Seikh/Project/Final/Final433/Rustam/rankings_433/fact_preserving_summary_rankings.jsonl": "74da4944d2d66e7d49e69d79b65e0cd2bfe6197f4033bae7a2e86502aeb1f619",
+    "/home/dastan/Recommender Systems/Abaidullah_Seikh/Project/Final/Final433/Rustam/rankings_433/qwen_summary_rankings.jsonl": "02baeab90e143b7f0d1fc2a79849476f2d5779b2c09b794f83a59da1a9ae189b",
+    "/home/dastan/Recommender Systems/Abaidullah_Seikh/Project/Final/Final433/Rustam/rankings_433/prepared.json": "74aefc0be56abed66b9915a6257301dcf538e6ed1952b91a7b48b1bf9d27eaa4",
+    "/home/dastan/Recommender Systems/Abaidullah_Seikh/Project/Final/Final433/Rustam/rankings_433/course_ranker_shuffled_rankings.jsonl": "4df1605f20237745c572d0c0fd3deecafb1285248904a859ff5e0b46abd8baa3",
+    "/home/dastan/Recommender Systems/Abaidullah_Seikh/Project/Final/Final433/Rustam/rankings_433/d_profile_rankings.jsonl": "0fc367f0de6d124e31d603a17c8b3d96212b17b878f9b8f53f1004ec73af2e68",
+    "/home/dastan/Recommender Systems/Abaidullah_Seikh/Project/Final/Final433/Rustam/rankings_433/raw_history_rankings.jsonl": "b9df41ec077c56f9b478454e74d7f3e25c773e09397fb16c6b064c1f3d2ccff6",
+    "/home/dastan/Recommender Systems/Abaidullah_Seikh/Project/Session 3/starter.py": "c19b21adeb824737d09835fb5b8818e2d310fee83e5af909eaf8897ea1705b24",
+    "/home/dastan/Recommender Systems/Abaidullah_Seikh/Project/Session 3/scripts/hw3_repeat_first.py": "e1401a71475dcd50c0db56f01284f0086e76a6d12f1e0d9846c1a088a067c437",
+    "/home/dastan/Recommender Systems/Abaidullah_Seikh/Project/Session 3/scripts/hw3_paired_analysis.py": "698c23dada16cf429c2ca2628b19c690ea1378e38b5c516d541dce9ab2967163",
+    "/home/dastan/Recommender Systems/Abaidullah_Seikh/Project/Final/Final433/PLAN_433.md": "5a34be1cfa96eff12c3a5c69a9e9859441c6c47573e1046d33478530fa0c82b1",
+    "/home/dastan/Recommender Systems/Abaidullah_Seikh/Project/FAR_Trans_GSB_FKN_Final_433_v2/fkn_final_evaluate.py": "f1d0db35c230da6630ed66a3005d1c8efd47f5bc0c5c2a2b41cbace205f76e1e",
+    "/home/dastan/Recommender Systems/Abaidullah_Seikh/Project/FAR_Trans_GSB_FKN_Final_433_v2/protocol.json": "6bd2b7ef52c4e213f82537c73247e8d920ffcaa8430bff7153015ec23ea764a9",
+    "/home/dastan/Recommender Systems/Abaidullah_Seikh/Project/FAR_Trans_GSB_FKN_Final_433_v2/users.txt": "eaf915bb84a1c9753164745544a62c3e555fbf45f992a9d002f6b4e84a8a000a",
+    "/home/dastan/Recommender Systems/Abaidullah_Seikh/Project/FAR_Trans_GSB_FKN_Final_433_v2/far_trans_starter/starter.py": "c19b21adeb824737d09835fb5b8818e2d310fee83e5af909eaf8897ea1705b24",
+    "/home/dastan/Recommender Systems/Abaidullah_Seikh/Project/Final/Final paper work/rankings_433_private.zip": "401954f5f8054fd8fcfd519a166f468755cf1373de28cae07412d29b6efbd5b2",
+    "/home/dastan/Recommender Systems/Abaidullah_Seikh/Project/Final/Final paper work/FAR_Trans_GSB_FKN_Final_433_v2.zip": "fbe7be43a5046d0364bbfbeb97356055fb71d0b1b797fe9f573aa5e79e9f06b8",
+    "/home/dastan/Recommender Systems/Abaidullah_Seikh/Project/Session 1/FAR-Trans/transactions.csv": "358871fa1311a802799df86e56c3d633513566965b01412d058e0f8fbe6cd54b",
+    "/home/dastan/Recommender Systems/Abaidullah_Seikh/Project/Session 1/FAR-Trans/asset_information.csv": "33f9897b14087068fba53a0bc9e24a0031b096bd3ad3e977e534153f29b7a590",
+    "/home/dastan/Recommender Systems/Abaidullah_Seikh/Project/Session 1/FAR-Trans/customer_information.csv": "c4ad52ebca90e32bf3df5eb64f362b7a3437b77d978b22627cc46927fe7064af",
+    "/home/dastan/Recommender Systems/Abaidullah_Seikh/Project/Session 1/FAR-Trans/close_prices.csv": "6ba1fe8390b31dfb3ab4e3e824910f9e8da4684cb6074cdb82eb6422a323656d"
+  },
+  "script_sha256": {
+    "official_433.py": "1995a94c4a9a581d21e9efb861402c86b8568cfc5893133fa3788a88699228f3",
+    "run_433.py": "dae2dde9a177c40813100f3e815bfdb2e794b62c61be7ef3bc5ded54cf170b0b"
+  },
+  "evaluator_status": "Ran package evaluator from package folder on all 11 method prediction CSVs",
+  "all_evaluator_scores_equal_starter_full_precision": true,
+  "models_run": false,
+  "tuning": false,
+  "significance_tests": false,
+  "commands_in_order": [
+    {
+      "cwd": "/home/dastan/Recommender Systems/Abaidullah_Seikh/Project/Final",
+      "command": "python3 '/home/dastan/Recommender Systems/Abaidullah_Seikh/Project/Session 3/starter.py' run --data-dir '/home/dastan/Recommender Systems/Abaidullah_Seikh/Project/Session 1/FAR-Trans' --users-file '/home/dastan/Recommender Systems/Abaidullah_Seikh/Project/Final/Final433/Rustam/rankings_433/users.txt' --cutoff 2021-09-01 --horizon-days 60 --candidate-count 50 --output-dir '/home/dastan/Recommender Systems/Abaidullah_Seikh/Project/Final/Final433/outputs/official_50'",
+      "environment": {
+        "PYTHONHASHSEED": "0",
+        "PYTHONDONTWRITEBYTECODE": "1"
+      },
+      "private_log": "outputs/official_50.log"
+    },
+    {
+      "cwd": "/home/dastan/Recommender Systems/Abaidullah_Seikh/Project/Final",
+      "command": "python3 '/home/dastan/Recommender Systems/Abaidullah_Seikh/Project/Session 3/starter.py' run --data-dir '/home/dastan/Recommender Systems/Abaidullah_Seikh/Project/Session 1/FAR-Trans' --users-file '/home/dastan/Recommender Systems/Abaidullah_Seikh/Project/Final/Final433/Rustam/rankings_433/users.txt' --cutoff 2021-09-01 --horizon-days 60 --candidate-count 785 --output-dir '/home/dastan/Recommender Systems/Abaidullah_Seikh/Project/Final/Final433/outputs/official_all_cand'",
+      "environment": {
+        "PYTHONHASHSEED": "0",
+        "PYTHONDONTWRITEBYTECODE": "1"
+      },
+      "private_log": "outputs/official_all_cand.log"
+    },
+    {
+      "cwd": "/home/dastan/Recommender Systems/Abaidullah_Seikh/Project/Final/Final433",
+      "command": "/usr/bin/python3 '/home/dastan/Recommender Systems/Abaidullah_Seikh/Project/Session 3/starter.py' run --data-dir '/home/dastan/Recommender Systems/Abaidullah_Seikh/Project/Session 1/FAR-Trans' --users-file '/home/dastan/Recommender Systems/Abaidullah_Seikh/Project/Final/Final433/Rustam/rankings_433/users.txt' --cutoff 2021-09-01 --horizon-days 60 --candidate-count 785 --output-dir '/home/dastan/Recommender Systems/Abaidullah_Seikh/Project/Final/Final433/outputs/official_scores/A' --stage ranker --responses '/home/dastan/Recommender Systems/Abaidullah_Seikh/Project/Final/Final433/outputs/official_responses/A.jsonl' --on-invalid error",
+      "environment": {
+        "PYTHONHASHSEED": "0",
+        "PYTHONDONTWRITEBYTECODE": "1"
+      },
+      "private_log": "outputs/A_strict_scoring.log"
+    },
+    {
+      "cwd": "/home/dastan/Recommender Systems/Abaidullah_Seikh/Project/Final/Final433",
+      "command": "/usr/bin/python3 '/home/dastan/Recommender Systems/Abaidullah_Seikh/Project/Session 3/starter.py' run --data-dir '/home/dastan/Recommender Systems/Abaidullah_Seikh/Project/Session 1/FAR-Trans' --users-file '/home/dastan/Recommender Systems/Abaidullah_Seikh/Project/Final/Final433/Rustam/rankings_433/users.txt' --cutoff 2021-09-01 --horizon-days 60 --candidate-count 785 --output-dir '/home/dastan/Recommender Systems/Abaidullah_Seikh/Project/Final/Final433/outputs/official_scores/C' --stage ranker --responses '/home/dastan/Recommender Systems/Abaidullah_Seikh/Project/Final/Final433/outputs/official_responses/C.jsonl' --on-invalid error",
+      "environment": {
+        "PYTHONHASHSEED": "0",
+        "PYTHONDONTWRITEBYTECODE": "1"
+      },
+      "private_log": "outputs/C_strict_scoring.log"
+    },
+    {
+      "cwd": "/home/dastan/Recommender Systems/Abaidullah_Seikh/Project/Final/Final433",
+      "command": "/usr/bin/python3 '/home/dastan/Recommender Systems/Abaidullah_Seikh/Project/Session 3/starter.py' run --data-dir '/home/dastan/Recommender Systems/Abaidullah_Seikh/Project/Session 1/FAR-Trans' --users-file '/home/dastan/Recommender Systems/Abaidullah_Seikh/Project/Final/Final433/Rustam/rankings_433/users.txt' --cutoff 2021-09-01 --horizon-days 60 --candidate-count 785 --output-dir '/home/dastan/Recommender Systems/Abaidullah_Seikh/Project/Final/Final433/outputs/official_scores/A+R' --stage ranker --responses '/home/dastan/Recommender Systems/Abaidullah_Seikh/Project/Final/Final433/outputs/official_responses/A+R.jsonl' --on-invalid error",
+      "environment": {
+        "PYTHONHASHSEED": "0",
+        "PYTHONDONTWRITEBYTECODE": "1"
+      },
+      "private_log": "outputs/A+R_strict_scoring.log"
+    },
+    {
+      "cwd": "/home/dastan/Recommender Systems/Abaidullah_Seikh/Project/Final/Final433",
+      "command": "/usr/bin/python3 '/home/dastan/Recommender Systems/Abaidullah_Seikh/Project/Session 3/starter.py' run --data-dir '/home/dastan/Recommender Systems/Abaidullah_Seikh/Project/Session 1/FAR-Trans' --users-file '/home/dastan/Recommender Systems/Abaidullah_Seikh/Project/Final/Final433/Rustam/rankings_433/users.txt' --cutoff 2021-09-01 --horizon-days 60 --candidate-count 785 --output-dir '/home/dastan/Recommender Systems/Abaidullah_Seikh/Project/Final/Final433/outputs/official_scores/C+R' --stage ranker --responses '/home/dastan/Recommender Systems/Abaidullah_Seikh/Project/Final/Final433/outputs/official_responses/C+R.jsonl' --on-invalid error",
+      "environment": {
+        "PYTHONHASHSEED": "0",
+        "PYTHONDONTWRITEBYTECODE": "1"
+      },
+      "private_log": "outputs/C+R_strict_scoring.log"
+    },
+    {
+      "cwd": "/home/dastan/Recommender Systems/Abaidullah_Seikh/Project/Final/Final433",
+      "command": "/usr/bin/python3 '/home/dastan/Recommender Systems/Abaidullah_Seikh/Project/Session 3/starter.py' run --data-dir '/home/dastan/Recommender Systems/Abaidullah_Seikh/Project/Session 1/FAR-Trans' --users-file '/home/dastan/Recommender Systems/Abaidullah_Seikh/Project/Final/Final433/Rustam/rankings_433/users.txt' --cutoff 2021-09-01 --horizon-days 60 --candidate-count 785 --output-dir '/home/dastan/Recommender Systems/Abaidullah_Seikh/Project/Final/Final433/outputs/official_scores/B1' --stage ranker --responses '/home/dastan/Recommender Systems/Abaidullah_Seikh/Project/Final/Final433/outputs/official_responses/B1.jsonl' --on-invalid error",
+      "environment": {
+        "PYTHONHASHSEED": "0",
+        "PYTHONDONTWRITEBYTECODE": "1"
+      },
+      "private_log": "outputs/B1_strict_scoring.log"
+    },
+    {
+      "cwd": "/home/dastan/Recommender Systems/Abaidullah_Seikh/Project/Final/Final433",
+      "command": "/usr/bin/python3 '/home/dastan/Recommender Systems/Abaidullah_Seikh/Project/Session 3/starter.py' run --data-dir '/home/dastan/Recommender Systems/Abaidullah_Seikh/Project/Session 1/FAR-Trans' --users-file '/home/dastan/Recommender Systems/Abaidullah_Seikh/Project/Final/Final433/Rustam/rankings_433/users.txt' --cutoff 2021-09-01 --horizon-days 60 --candidate-count 785 --output-dir '/home/dastan/Recommender Systems/Abaidullah_Seikh/Project/Final/Final433/outputs/official_scores/C+R-all' --stage ranker --responses '/home/dastan/Recommender Systems/Abaidullah_Seikh/Project/Final/Final433/outputs/official_responses/C+R-all.jsonl' --on-invalid error",
+      "environment": {
+        "PYTHONHASHSEED": "0",
+        "PYTHONDONTWRITEBYTECODE": "1"
+      },
+      "private_log": "outputs/C+R-all_strict_scoring.log"
+    },
+    {
+      "cwd": "/home/dastan/Recommender Systems/Abaidullah_Seikh/Project/Final/Final433",
+      "command": "/usr/bin/python3 '/home/dastan/Recommender Systems/Abaidullah_Seikh/Project/Session 3/starter.py' run --data-dir '/home/dastan/Recommender Systems/Abaidullah_Seikh/Project/Session 1/FAR-Trans' --users-file '/home/dastan/Recommender Systems/Abaidullah_Seikh/Project/Final/Final433/Rustam/rankings_433/users.txt' --cutoff 2021-09-01 --horizon-days 60 --candidate-count 785 --output-dir '/home/dastan/Recommender Systems/Abaidullah_Seikh/Project/Final/Final433/outputs/official_scores/CBF+R-all' --stage ranker --responses '/home/dastan/Recommender Systems/Abaidullah_Seikh/Project/Final/Final433/outputs/official_responses/CBF+R-all.jsonl' --on-invalid error",
+      "environment": {
+        "PYTHONHASHSEED": "0",
+        "PYTHONDONTWRITEBYTECODE": "1"
+      },
+      "private_log": "outputs/CBF+R-all_strict_scoring.log"
+    },
+    {
+      "cwd": "/home/dastan/Recommender Systems/Abaidullah_Seikh/Project/FAR_Trans_GSB_FKN_Final_433_v2",
+      "command": "python3 fkn_final_evaluate.py --data-dir '/home/dastan/Recommender Systems/Abaidullah_Seikh/Project/Session 1/FAR-Trans' --predictions '/home/dastan/Recommender Systems/Abaidullah_Seikh/Project/Final/Final433/outputs/A.csv'",
+      "environment": {
+        "PYTHONHASHSEED": "0",
+        "PYTHONDONTWRITEBYTECODE": "1"
+      },
+      "private_log": "outputs/A_evaluator.log"
+    },
+    {
+      "cwd": "/home/dastan/Recommender Systems/Abaidullah_Seikh/Project/FAR_Trans_GSB_FKN_Final_433_v2",
+      "command": "python3 fkn_final_evaluate.py --data-dir '/home/dastan/Recommender Systems/Abaidullah_Seikh/Project/Session 1/FAR-Trans' --predictions '/home/dastan/Recommender Systems/Abaidullah_Seikh/Project/Final/Final433/outputs/C.csv'",
+      "environment": {
+        "PYTHONHASHSEED": "0",
+        "PYTHONDONTWRITEBYTECODE": "1"
+      },
+      "private_log": "outputs/C_evaluator.log"
+    },
+    {
+      "cwd": "/home/dastan/Recommender Systems/Abaidullah_Seikh/Project/FAR_Trans_GSB_FKN_Final_433_v2",
+      "command": "python3 fkn_final_evaluate.py --data-dir '/home/dastan/Recommender Systems/Abaidullah_Seikh/Project/Session 1/FAR-Trans' --predictions '/home/dastan/Recommender Systems/Abaidullah_Seikh/Project/Final/Final433/outputs/cbf.csv'",
+      "environment": {
+        "PYTHONHASHSEED": "0",
+        "PYTHONDONTWRITEBYTECODE": "1"
+      },
+      "private_log": "outputs/cbf_evaluator.log"
+    },
+    {
+      "cwd": "/home/dastan/Recommender Systems/Abaidullah_Seikh/Project/FAR_Trans_GSB_FKN_Final_433_v2",
+      "command": "python3 fkn_final_evaluate.py --data-dir '/home/dastan/Recommender Systems/Abaidullah_Seikh/Project/Session 1/FAR-Trans' --predictions '/home/dastan/Recommender Systems/Abaidullah_Seikh/Project/Final/Final433/outputs/latest_buy.csv'",
+      "environment": {
+        "PYTHONHASHSEED": "0",
+        "PYTHONDONTWRITEBYTECODE": "1"
+      },
+      "private_log": "outputs/latest_buy_evaluator.log"
+    },
+    {
+      "cwd": "/home/dastan/Recommender Systems/Abaidullah_Seikh/Project/FAR_Trans_GSB_FKN_Final_433_v2",
+      "command": "python3 fkn_final_evaluate.py --data-dir '/home/dastan/Recommender Systems/Abaidullah_Seikh/Project/Session 1/FAR-Trans' --predictions '/home/dastan/Recommender Systems/Abaidullah_Seikh/Project/Final/Final433/outputs/latest_buy_or_sell.csv'",
+      "environment": {
+        "PYTHONHASHSEED": "0",
+        "PYTHONDONTWRITEBYTECODE": "1"
+      },
+      "private_log": "outputs/latest_buy_or_sell_evaluator.log"
+    },
+    {
+      "cwd": "/home/dastan/Recommender Systems/Abaidullah_Seikh/Project/FAR_Trans_GSB_FKN_Final_433_v2",
+      "command": "python3 fkn_final_evaluate.py --data-dir '/home/dastan/Recommender Systems/Abaidullah_Seikh/Project/Session 1/FAR-Trans' --predictions '/home/dastan/Recommender Systems/Abaidullah_Seikh/Project/Final/Final433/outputs/popularity.csv'",
+      "environment": {
+        "PYTHONHASHSEED": "0",
+        "PYTHONDONTWRITEBYTECODE": "1"
+      },
+      "private_log": "outputs/popularity_evaluator.log"
+    },
+    {
+      "cwd": "/home/dastan/Recommender Systems/Abaidullah_Seikh/Project/FAR_Trans_GSB_FKN_Final_433_v2",
+      "command": "python3 fkn_final_evaluate.py --data-dir '/home/dastan/Recommender Systems/Abaidullah_Seikh/Project/Session 1/FAR-Trans' --predictions '/home/dastan/Recommender Systems/Abaidullah_Seikh/Project/Final/Final433/outputs/popularity.csv'",
+      "environment": {
+        "PYTHONHASHSEED": "0",
+        "PYTHONDONTWRITEBYTECODE": "1"
+      },
+      "private_log": "outputs/popularity_evaluator.log"
+    },
+    {
+      "cwd": "/home/dastan/Recommender Systems/Abaidullah_Seikh/Project/FAR_Trans_GSB_FKN_Final_433_v2",
+      "command": "python3 fkn_final_evaluate.py --data-dir '/home/dastan/Recommender Systems/Abaidullah_Seikh/Project/Session 1/FAR-Trans' --predictions '/home/dastan/Recommender Systems/Abaidullah_Seikh/Project/Final/Final433/outputs/A+R.csv'",
+      "environment": {
+        "PYTHONHASHSEED": "0",
+        "PYTHONDONTWRITEBYTECODE": "1"
+      },
+      "private_log": "outputs/A+R_evaluator.log"
+    },
+    {
+      "cwd": "/home/dastan/Recommender Systems/Abaidullah_Seikh/Project/FAR_Trans_GSB_FKN_Final_433_v2",
+      "command": "python3 fkn_final_evaluate.py --data-dir '/home/dastan/Recommender Systems/Abaidullah_Seikh/Project/Session 1/FAR-Trans' --predictions '/home/dastan/Recommender Systems/Abaidullah_Seikh/Project/Final/Final433/outputs/C+R.csv'",
+      "environment": {
+        "PYTHONHASHSEED": "0",
+        "PYTHONDONTWRITEBYTECODE": "1"
+      },
+      "private_log": "outputs/C+R_evaluator.log"
+    },
+    {
+      "cwd": "/home/dastan/Recommender Systems/Abaidullah_Seikh/Project/FAR_Trans_GSB_FKN_Final_433_v2",
+      "command": "python3 fkn_final_evaluate.py --data-dir '/home/dastan/Recommender Systems/Abaidullah_Seikh/Project/Session 1/FAR-Trans' --predictions '/home/dastan/Recommender Systems/Abaidullah_Seikh/Project/Final/Final433/outputs/B1.csv'",
+      "environment": {
+        "PYTHONHASHSEED": "0",
+        "PYTHONDONTWRITEBYTECODE": "1"
+      },
+      "private_log": "outputs/B1_evaluator.log"
+    },
+    {
+      "cwd": "/home/dastan/Recommender Systems/Abaidullah_Seikh/Project/FAR_Trans_GSB_FKN_Final_433_v2",
+      "command": "python3 fkn_final_evaluate.py --data-dir '/home/dastan/Recommender Systems/Abaidullah_Seikh/Project/Session 1/FAR-Trans' --predictions '/home/dastan/Recommender Systems/Abaidullah_Seikh/Project/Final/Final433/outputs/C+R-all.csv'",
+      "environment": {
+        "PYTHONHASHSEED": "0",
+        "PYTHONDONTWRITEBYTECODE": "1"
+      },
+      "private_log": "outputs/C+R-all_evaluator.log"
+    },
+    {
+      "cwd": "/home/dastan/Recommender Systems/Abaidullah_Seikh/Project/FAR_Trans_GSB_FKN_Final_433_v2",
+      "command": "python3 fkn_final_evaluate.py --data-dir '/home/dastan/Recommender Systems/Abaidullah_Seikh/Project/Session 1/FAR-Trans' --predictions '/home/dastan/Recommender Systems/Abaidullah_Seikh/Project/Final/Final433/outputs/CBF+R-all.csv'",
+      "environment": {
+        "PYTHONHASHSEED": "0",
+        "PYTHONDONTWRITEBYTECODE": "1"
+      },
+      "private_log": "outputs/CBF+R-all_evaluator.log"
+    }
+  ],
+  "execution_recovery": "Initial shell timed out after 120 seconds during evaluator calls. Resumed with --resume; completed rebuilds and strict scores validated and reused, existing CSV bytes checked. Incomplete evaluator call retried; rule-call timings measured on recovery.",
+  "ai_tools": {
+    "OpenCode": "1.19.6",
+    "session_model": "openai/gpt-6-astra",
+    "planning_prompts_checking": "Claude Opus 5.5 in claude.ai (user-specified credit)"
+  }
+}
