@@ -1,0 +1,15 @@
+{
+  "method": "team8_final",
+  "prefix": "weighted",
+  "cap": 10,
+  "fill": "itemcf",
+  "cutoff": "2021-09-01",
+  "users": 433,
+  "data_rows": 4330,
+  "generation_seconds_load_rank_write": 6.805519199988339,
+  "training_seconds": 0,
+  "fallbacks": 0,
+  "invalid_outputs": 0,
+  "predictions_sha256": "e8beba1bde9511b11ff4368f9d75cd7d1ee995e9c419b0ac7882ca6dff9578d6",
+  "script_sha256": "819627a8b53402db893d4b80ad3b126a54252400f6ceb9e7223953049cab90de"
+}

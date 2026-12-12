@@ -1,0 +1,342 @@
+{
+  "rule_file_sha256": "9d62420c31ce69781b2c70fcc8790e07c413dbaf32abc882e8fa4a938cd9ce7e",
+  "script_sha256": "819627a8b53402db893d4b80ad3b126a54252400f6ceb9e7223953049cab90de",
+  "cohorts": {
+    "2021-03-01": {
+      "users": 645,
+      "end_exclusive": "2021-04-30",
+      "eligible_assets": 757
+    },
+    "2021-05-01": {
+      "users": 567,
+      "end_exclusive": "2021-06-30",
+      "eligible_assets": 764
+    },
+    "2021-07-01": {
+      "users": 397,
+      "end_exclusive": "2021-08-30",
+      "eligible_assets": 774
+    }
+  },
+  "results": {
+    "2021-03-01": {
+      "weighted+cap10+recentpop": {
+        "users": 645,
+        "nonempty_truth_users": 645,
+        "empty_truth_users": 0,
+        "ndcg_at_10": 0.5818699577949316,
+        "ndcg_at_10_nonempty": 0.5818699577949316
+      },
+      "weighted+cap10+itemcf": {
+        "users": 645,
+        "nonempty_truth_users": 645,
+        "empty_truth_users": 0,
+        "ndcg_at_10": 0.5832530201193981,
+        "ndcg_at_10_nonempty": 0.5832530201193981
+      },
+      "weighted+cap10+p3": {
+        "users": 645,
+        "nonempty_truth_users": 645,
+        "empty_truth_users": 0,
+        "ndcg_at_10": 0.5842056076396976,
+        "ndcg_at_10_nonempty": 0.5842056076396976
+      },
+      "weighted+cap10+tfidf": {
+        "users": 645,
+        "nonempty_truth_users": 645,
+        "empty_truth_users": 0,
+        "ndcg_at_10": 0.5625402083133118,
+        "ndcg_at_10_nonempty": 0.5625402083133118
+      },
+      "weighted+cap7+recentpop": {
+        "users": 645,
+        "nonempty_truth_users": 645,
+        "empty_truth_users": 0,
+        "ndcg_at_10": 0.5755821946789578,
+        "ndcg_at_10_nonempty": 0.5755821946789578
+      },
+      "weighted+cap7+itemcf": {
+        "users": 645,
+        "nonempty_truth_users": 645,
+        "empty_truth_users": 0,
+        "ndcg_at_10": 0.5727705531196674,
+        "ndcg_at_10_nonempty": 0.5727705531196674
+      },
+      "weighted+cap7+p3": {
+        "users": 645,
+        "nonempty_truth_users": 645,
+        "empty_truth_users": 0,
+        "ndcg_at_10": 0.5795923927748738,
+        "ndcg_at_10_nonempty": 0.5795923927748738
+      },
+      "weighted+cap7+tfidf": {
+        "users": 645,
+        "nonempty_truth_users": 645,
+        "empty_truth_users": 0,
+        "ndcg_at_10": 0.5541261862065666,
+        "ndcg_at_10_nonempty": 0.5541261862065666
+      },
+      "weighted+cap5+recentpop": {
+        "users": 645,
+        "nonempty_truth_users": 645,
+        "empty_truth_users": 0,
+        "ndcg_at_10": 0.5594101820479348,
+        "ndcg_at_10_nonempty": 0.5594101820479348
+      },
+      "weighted+cap5+itemcf": {
+        "users": 645,
+        "nonempty_truth_users": 645,
+        "empty_truth_users": 0,
+        "ndcg_at_10": 0.5606484926352616,
+        "ndcg_at_10_nonempty": 0.5606484926352616
+      },
+      "weighted+cap5+p3": {
+        "users": 645,
+        "nonempty_truth_users": 645,
+        "empty_truth_users": 0,
+        "ndcg_at_10": 0.57010628916319,
+        "ndcg_at_10_nonempty": 0.57010628916319
+      },
+      "weighted+cap5+tfidf": {
+        "users": 645,
+        "nonempty_truth_users": 645,
+        "empty_truth_users": 0,
+        "ndcg_at_10": 0.5397662841951838,
+        "ndcg_at_10_nonempty": 0.5397662841951838
+      },
+      "count+cap10+recentpop": {
+        "users": 645,
+        "nonempty_truth_users": 645,
+        "empty_truth_users": 0,
+        "ndcg_at_10": 0.5542621703940266,
+        "ndcg_at_10_nonempty": 0.5542621703940266
+      },
+      "recency+cap10+recentpop": {
+        "users": 645,
+        "nonempty_truth_users": 645,
+        "empty_truth_users": 0,
+        "ndcg_at_10": 0.5697658851036397,
+        "ndcg_at_10_nonempty": 0.5697658851036397
+      }
+    },
+    "2021-05-01": {
+      "weighted+cap10+recentpop": {
+        "users": 567,
+        "nonempty_truth_users": 567,
+        "empty_truth_users": 0,
+        "ndcg_at_10": 0.5388562301883363,
+        "ndcg_at_10_nonempty": 0.5388562301883363
+      },
+      "weighted+cap10+itemcf": {
+        "users": 567,
+        "nonempty_truth_users": 567,
+        "empty_truth_users": 0,
+        "ndcg_at_10": 0.546821119574527,
+        "ndcg_at_10_nonempty": 0.546821119574527
+      },
+      "weighted+cap10+p3": {
+        "users": 567,
+        "nonempty_truth_users": 567,
+        "empty_truth_users": 0,
+        "ndcg_at_10": 0.5460521623563145,
+        "ndcg_at_10_nonempty": 0.5460521623563145
+      },
+      "weighted+cap10+tfidf": {
+        "users": 567,
+        "nonempty_truth_users": 567,
+        "empty_truth_users": 0,
+        "ndcg_at_10": 0.539145379064424,
+        "ndcg_at_10_nonempty": 0.539145379064424
+      },
+      "weighted+cap7+recentpop": {
+        "users": 567,
+        "nonempty_truth_users": 567,
+        "empty_truth_users": 0,
+        "ndcg_at_10": 0.5224980596262963,
+        "ndcg_at_10_nonempty": 0.5224980596262963
+      },
+      "weighted+cap7+itemcf": {
+        "users": 567,
+        "nonempty_truth_users": 567,
+        "empty_truth_users": 0,
+        "ndcg_at_10": 0.5324267958402031,
+        "ndcg_at_10_nonempty": 0.5324267958402031
+      },
+      "weighted+cap7+p3": {
+        "users": 567,
+        "nonempty_truth_users": 567,
+        "empty_truth_users": 0,
+        "ndcg_at_10": 0.5376178786995235,
+        "ndcg_at_10_nonempty": 0.5376178786995235
+      },
+      "weighted+cap7+tfidf": {
+        "users": 567,
+        "nonempty_truth_users": 567,
+        "empty_truth_users": 0,
+        "ndcg_at_10": 0.5286260486191946,
+        "ndcg_at_10_nonempty": 0.5286260486191946
+      },
+      "weighted+cap5+recentpop": {
+        "users": 567,
+        "nonempty_truth_users": 567,
+        "empty_truth_users": 0,
+        "ndcg_at_10": 0.5022186611008532,
+        "ndcg_at_10_nonempty": 0.5022186611008532
+      },
+      "weighted+cap5+itemcf": {
+        "users": 567,
+        "nonempty_truth_users": 567,
+        "empty_truth_users": 0,
+        "ndcg_at_10": 0.5118593731573898,
+        "ndcg_at_10_nonempty": 0.5118593731573898
+      },
+      "weighted+cap5+p3": {
+        "users": 567,
+        "nonempty_truth_users": 567,
+        "empty_truth_users": 0,
+        "ndcg_at_10": 0.525694707433365,
+        "ndcg_at_10_nonempty": 0.525694707433365
+      },
+      "weighted+cap5+tfidf": {
+        "users": 567,
+        "nonempty_truth_users": 567,
+        "empty_truth_users": 0,
+        "ndcg_at_10": 0.5127753482641069,
+        "ndcg_at_10_nonempty": 0.5127753482641069
+      },
+      "count+cap10+recentpop": {
+        "users": 567,
+        "nonempty_truth_users": 567,
+        "empty_truth_users": 0,
+        "ndcg_at_10": 0.5168005854541534,
+        "ndcg_at_10_nonempty": 0.5168005854541534
+      },
+      "recency+cap10+recentpop": {
+        "users": 567,
+        "nonempty_truth_users": 567,
+        "empty_truth_users": 0,
+        "ndcg_at_10": 0.5316757335405118,
+        "ndcg_at_10_nonempty": 0.5316757335405118
+      }
+    },
+    "2021-07-01": {
+      "weighted+cap10+recentpop": {
+        "users": 397,
+        "nonempty_truth_users": 397,
+        "empty_truth_users": 0,
+        "ndcg_at_10": 0.5443102638590371,
+        "ndcg_at_10_nonempty": 0.5443102638590371
+      },
+      "weighted+cap10+itemcf": {
+        "users": 397,
+        "nonempty_truth_users": 397,
+        "empty_truth_users": 0,
+        "ndcg_at_10": 0.5502710794984373,
+        "ndcg_at_10_nonempty": 0.5502710794984373
+      },
+      "weighted+cap10+p3": {
+        "users": 397,
+        "nonempty_truth_users": 397,
+        "empty_truth_users": 0,
+        "ndcg_at_10": 0.5471430604916734,
+        "ndcg_at_10_nonempty": 0.5471430604916734
+      },
+      "weighted+cap10+tfidf": {
+        "users": 397,
+        "nonempty_truth_users": 397,
+        "empty_truth_users": 0,
+        "ndcg_at_10": 0.5422828403230329,
+        "ndcg_at_10_nonempty": 0.5422828403230329
+      },
+      "weighted+cap7+recentpop": {
+        "users": 397,
+        "nonempty_truth_users": 397,
+        "empty_truth_users": 0,
+        "ndcg_at_10": 0.522172666109754,
+        "ndcg_at_10_nonempty": 0.522172666109754
+      },
+      "weighted+cap7+itemcf": {
+        "users": 397,
+        "nonempty_truth_users": 397,
+        "empty_truth_users": 0,
+        "ndcg_at_10": 0.5338746672650038,
+        "ndcg_at_10_nonempty": 0.5338746672650038
+      },
+      "weighted+cap7+p3": {
+        "users": 397,
+        "nonempty_truth_users": 397,
+        "empty_truth_users": 0,
+        "ndcg_at_10": 0.53135935100685,
+        "ndcg_at_10_nonempty": 0.53135935100685
+      },
+      "weighted+cap7+tfidf": {
+        "users": 397,
+        "nonempty_truth_users": 397,
+        "empty_truth_users": 0,
+        "ndcg_at_10": 0.520950451947955,
+        "ndcg_at_10_nonempty": 0.520950451947955
+      },
+      "weighted+cap5+recentpop": {
+        "users": 397,
+        "nonempty_truth_users": 397,
+        "empty_truth_users": 0,
+        "ndcg_at_10": 0.49799120428809845,
+        "ndcg_at_10_nonempty": 0.49799120428809845
+      },
+      "weighted+cap5+itemcf": {
+        "users": 397,
+        "nonempty_truth_users": 397,
+        "empty_truth_users": 0,
+        "ndcg_at_10": 0.5146313198341437,
+        "ndcg_at_10_nonempty": 0.5146313198341437
+      },
+      "weighted+cap5+p3": {
+        "users": 397,
+        "nonempty_truth_users": 397,
+        "empty_truth_users": 0,
+        "ndcg_at_10": 0.5183214451712197,
+        "ndcg_at_10_nonempty": 0.5183214451712197
+      },
+      "weighted+cap5+tfidf": {
+        "users": 397,
+        "nonempty_truth_users": 397,
+        "empty_truth_users": 0,
+        "ndcg_at_10": 0.5046761671876456,
+        "ndcg_at_10_nonempty": 0.5046761671876456
+      },
+      "count+cap10+recentpop": {
+        "users": 397,
+        "nonempty_truth_users": 397,
+        "empty_truth_users": 0,
+        "ndcg_at_10": 0.5063800051902478,
+        "ndcg_at_10_nonempty": 0.5063800051902478
+      },
+      "recency+cap10+recentpop": {
+        "users": 397,
+        "nonempty_truth_users": 397,
+        "empty_truth_users": 0,
+        "ndcg_at_10": 0.5226586657995198,
+        "ndcg_at_10_nonempty": 0.5226586657995198
+      }
+    }
+  },
+  "candidate_means": {
+    "weighted+cap10+recentpop": 0.5550121506141017,
+    "weighted+cap10+itemcf": 0.5601150730641208,
+    "weighted+cap10+p3": 0.5591336101625618,
+    "weighted+cap10+tfidf": 0.5479894759002563,
+    "weighted+cap7+recentpop": 0.5400843068050026,
+    "weighted+cap7+itemcf": 0.5463573387416248,
+    "weighted+cap7+p3": 0.549523207493749,
+    "weighted+cap7+tfidf": 0.5345675622579055,
+    "weighted+cap5+recentpop": 0.5198733491456288,
+    "weighted+cap5+itemcf": 0.5290463952089317,
+    "weighted+cap5+p3": 0.5380408139225915,
+    "weighted+cap5+tfidf": 0.5190725998823121
+  },
+  "qualified": [
+    "weighted+cap10+itemcf",
+    "weighted+cap10+p3"
+  ],
+  "selected": "weighted+cap10+itemcf"
+}
