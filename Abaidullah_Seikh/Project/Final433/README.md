@@ -213,7 +213,7 @@ Exact score equality, all 433 users; no significance tests.
 - Exact 50-candidate starter protocol equality: passed.
 - All six score reproduction gates at four decimals: passed.
 - Dataset and package checksum gates: passed; package and Rustam user files are byte-identical.
-- Strict starter CLI scoring: all seven A/C and hybrid rankings passed, no repairs or fallback.
+- Strict starter CLI scoring: all seven A/C and hybrid rankings passed, no invalid rankings at scoring; this step added no repairs or fallbacks. The supplied files already contain Rustam's CBF fallbacks (A: 2; C: 1, plus 4 parse repairs).
 - Each published method has a private CSV with 4,330 data rows; evaluator validates user/asset/rank coverage.
 - Protected input hashes unchanged: true.
 - Ran package evaluator from package folder on all 11 method prediction CSVs.
@@ -258,5 +258,5 @@ Exact score equality, all 433 users; no significance tests.
 
 ## AI tools
 
-- OpenCode 1.19.6; model `openai/gpt-6-astra`.
+- OpenCode 1.18.31 (session start) / 1.19.6 (installed at the end); model `openai/gpt-6-astra`.
 - Claude Opus 5.5 in claude.ai for planning, prompts, and checking (user-specified credit).
