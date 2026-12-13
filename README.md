@@ -99,7 +99,7 @@ All official numbers were produced by the instructor's evaluator on files with 4
 
 ## 7. Data and privacy
 
-No credentials are stored in this repository. The submitted `predictions.csv`, the GPU ranking files and other per-user outputs of the final runs are kept out of the repository. Folders from earlier sessions (`Abaidullah_Seikh/Project/Session 2`, `Session 3`, `Madlyn_Manneh/outputs`) still contain per-user files with the pseudonymous customer IDs of the public FAR-Trans dataset, and the FAR-Trans CSV files are also in the repository.
+No credentials are stored in this repository, and no tracked file contains FAR-Trans customer IDs. The submitted `predictions.csv`, the GPU ranking files and all per-user outputs are kept out of the repository, and the two FAR-Trans files with customer data (`customer_information.csv`, `transactions.csv`) are not tracked. Per-user files from earlier sessions were removed from tracking on 13 December 2026 (commit `b0cf205` and the commit that added this paragraph). They remain in the git history, which we did not rewrite, so that every commit hash cited in the paper stays valid.
 
 ## 8. Repository map
 
@@ -110,4 +110,4 @@ No credentials are stored in this repository. The submitted `predictions.csv`, t
 | `Rustam_Shangareev/final433/` | GPU runs on the 433 users: history and profile arms, supplied Ranker, Encoder rewrites, top-20 reranks, knowledge rewrites |
 | `Abaidullah_Seikh/Project/Final433/` | Repeat-first comparisons on the 433 users |
 | `paper/` | The Session 4 team paper (`team8_paper.md`); the final paper is submitted as a PDF |
-| Earlier sessions | Each member's Session 1 to 4 work, kept as submitted |
+| Earlier sessions | Each member's Session 1 to 4 work; per-user outputs are no longer tracked |

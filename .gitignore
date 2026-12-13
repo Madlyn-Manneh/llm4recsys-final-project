@@ -46,3 +46,25 @@ data/
 /Abaidullah_Seikh/Project/Session 2/results/task3_differing_users_LOCAL.md
 /Abaidullah_Seikh/Project/Session 2/results/task3_tokens_per_user_LOCAL.csv
 /Abaidullah_Seikh/Project/Session 2/results/task5_sparse_differing_LOCAL.md
+
+# Madlyn: per-user files from earlier sessions; local copies kept, never track.
+/Madlyn_Manneh/results/arm_inputs_example.txt
+/Madlyn_Manneh/results/record_example.txt
+/Madlyn_Manneh/scripts/record_details.py
+/Madlyn_Manneh/session2/outputs/arm_C/raw_log.jsonl
+/Madlyn_Manneh/session2/outputs/arm_C/responses.jsonl
+/Madlyn_Manneh/session2/outputs/arm_C_eval/contexts.jsonl
+/Madlyn_Manneh/session2/outputs/arm_C_eval/per_user.csv
+/Madlyn_Manneh/session2/outputs/arm_C_eval/predictions.csv
+/Madlyn_Manneh/session2/outputs/arm_C_eval/protocol.json
+/Madlyn_Manneh/session2/outputs/arm_D/raw_log.jsonl
+/Madlyn_Manneh/session2/outputs/arm_D/responses.jsonl
+/Madlyn_Manneh/session2/outputs/arm_D_eval/contexts.jsonl
+/Madlyn_Manneh/session2/outputs/arm_D_eval/per_user.csv
+/Madlyn_Manneh/session2/outputs/arm_D_eval/predictions.csv
+/Madlyn_Manneh/session2/outputs/arm_D_eval/protocol.json
+/Madlyn_Manneh/session2/outputs/baseline/contexts.jsonl
+/Madlyn_Manneh/session2/outputs/baseline/per_user.csv
+/Madlyn_Manneh/session2/outputs/baseline/predictions.csv
+/Madlyn_Manneh/session2/outputs/baseline/protocol.json
+/Madlyn_Manneh/session2/outputs/comparison.md
