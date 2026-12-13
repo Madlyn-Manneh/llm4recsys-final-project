@@ -1,0 +1,32 @@
+{
+  "cutoffs": {
+    "2021-03-01": {
+      "assets": 757,
+      "fallbacks": 0
+    },
+    "2021-05-01": {
+      "assets": 764,
+      "fallbacks": 0
+    },
+    "2021-07-01": {
+      "assets": 774,
+      "fallbacks": 0
+    }
+  },
+  "unique_model_calls": 709,
+  "total_asset_cutoff_pairs": 2295,
+  "unique_invalid_rewrites": 0,
+  "asset_rewrite_wall_seconds": 30.80076997797005,
+  "allocated_gpu_seconds": 30.80076997797005,
+  "physical_gpus": [
+    0
+  ],
+  "model": "Qwen/Qwen3-1.7B",
+  "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+  "dtype": "torch.float32",
+  "batch_size": 32,
+  "max_new_tokens": 160,
+  "cache_hits": 1586,
+  "model_load_seconds": 4.079099247930571,
+  "fallback": "canonical source JSON for empty or >40-word generation"
+}
