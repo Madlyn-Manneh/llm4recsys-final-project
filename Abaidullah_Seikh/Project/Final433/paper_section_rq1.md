@@ -64,7 +64,7 @@ RQ1 is not supported. C and A differ by +0.0004, and neither beats the unchanged
 ## Coverage and failure case
 
 
-397 of 433 users bought again an asset they held before the cutoff. These repeats form 1,638 user–asset pairs, but only 495 of them lie among the user's 50 candidates. The rule within the pool therefore reaches 0.2805, below the pool's oracle of 0.3598. Over all eligible assets it reaches 0.4742.
+397 of 433 users bought again an asset they had bought before the cutoff. These repeats form 1,638 user–asset pairs, but only 495 of them lie among the user's 50 candidates. The rule within the pool therefore reaches 0.2805, below the pool's oracle of 0.3598. Over all eligible assets it reaches 0.4742.
 
 
 The ranker mostly kept the CBF order: A returned it exactly for 268 of 433 users. The fact-preserving summaries reached the 120-token cap for 311 of 433 users, against 33 for the Qwen summary. Instructing the model to list every ISIN made the summaries long, so most were cut off before the end.

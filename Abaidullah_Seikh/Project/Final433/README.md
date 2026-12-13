@@ -117,13 +117,13 @@ python3 fkn_final_evaluate.py --data-dir '/home/dastan/Recommender Systems/Abaid
 python3 fkn_final_evaluate.py --data-dir '/home/dastan/Recommender Systems/Abaidullah_Seikh/Project/Session 1/FAR-Trans' --predictions '/home/dastan/Recommender Systems/Abaidullah_Seikh/Project/Final/Final433/outputs/latest_buy_or_sell.csv'
 ```
 
-15. Working directory: `/home/dastan/Recommender Systems/Abaidullah_Seikh/Project/FAR_Trans_GSB_FKN_Final_433_v2`
+15. **Popularity (first attempt, interrupted by the shell timeout)**. Working directory: `/home/dastan/Recommender Systems/Abaidullah_Seikh/Project/FAR_Trans_GSB_FKN_Final_433_v2`
 
 ```bash
 python3 fkn_final_evaluate.py --data-dir '/home/dastan/Recommender Systems/Abaidullah_Seikh/Project/Session 1/FAR-Trans' --predictions '/home/dastan/Recommender Systems/Abaidullah_Seikh/Project/Final/Final433/outputs/popularity.csv'
 ```
 
-16. Working directory: `/home/dastan/Recommender Systems/Abaidullah_Seikh/Project/FAR_Trans_GSB_FKN_Final_433_v2`
+16. **Popularity (retry)**. Working directory: `/home/dastan/Recommender Systems/Abaidullah_Seikh/Project/FAR_Trans_GSB_FKN_Final_433_v2`
 
 ```bash
 python3 fkn_final_evaluate.py --data-dir '/home/dastan/Recommender Systems/Abaidullah_Seikh/Project/Session 1/FAR-Trans' --predictions '/home/dastan/Recommender Systems/Abaidullah_Seikh/Project/Final/Final433/outputs/popularity.csv'
@@ -259,4 +259,4 @@ Exact score equality, all 433 users; no significance tests.
 ## AI tools
 
 - OpenCode 1.18.31 (session start) / 1.19.6 (installed at the end); model `openai/gpt-6-astra`.
-- Claude Opus 5.5 in claude.ai for planning, prompts, and checking (user-specified credit).
+- Claude Opus 5.5 in claude.ai for planning, prompts, and checking.

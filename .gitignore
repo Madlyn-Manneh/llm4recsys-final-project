@@ -20,3 +20,29 @@ data/
 /Abaidullah_Seikh/Project/Final433/**/*.log
 /Abaidullah_Seikh/Project/FAR_Trans_GSB_FKN_Final_433_v2/
 /Abaidullah_Seikh/Project/FAR_Trans_GSB_FKN_Final_433_v2.zip
+
+# Customer-ID files: retain local copies, never track.
+/Abaidullah_Seikh/**/users.txt
+/Abaidullah_Seikh/**/starter_protocol.json
+/Abaidullah_Seikh/Project/Session [123]/**/predictions.csv
+/Abaidullah_Seikh/Project/Session [123]/**/per_user.csv
+/Abaidullah_Seikh/Project/Session [123]/**/contexts.jsonl
+/Abaidullah_Seikh/Project/Session [123]/**/protocol.json
+/Abaidullah_Seikh/Project/Session [123]/**/*_users.txt
+/Abaidullah_Seikh/Project/Session [123]/**/*.jsonl
+/Abaidullah_Seikh/Project/Session [123]/**/cohorts/
+/Abaidullah_Seikh/Project/Session [123]/**/outputs/
+/Abaidullah_Seikh/Project/Session 1/FAR-Trans/customer_information.csv
+/Abaidullah_Seikh/Project/Session 1/FAR-Trans/transactions.csv
+/Abaidullah_Seikh/Project/Session 1/Papers/373432.pdf
+/Abaidullah_Seikh/Project/Session 1/Seikh_Abaidullah_session1_session.json
+/Abaidullah_Seikh/Project/Session 1/results/data_quality_analysis.md
+/Abaidullah_Seikh/Project/Session 1/results/minimal_study_design.md
+/Abaidullah_Seikh/Project/Session 1/results/verified_transaction.md
+/Abaidullah_Seikh/Project/Session 2/Report And Session/seikh_abaidullah_session2_session.json
+/Abaidullah_Seikh/Project/Session 2/results/session1_report_extracted.txt
+/Abaidullah_Seikh/Project/Session 2/results/task2_smoke.md
+/Abaidullah_Seikh/Project/Session 2/results/task3_analysis.md
+/Abaidullah_Seikh/Project/Session 2/results/task3_differing_users_LOCAL.md
+/Abaidullah_Seikh/Project/Session 2/results/task3_tokens_per_user_LOCAL.csv
+/Abaidullah_Seikh/Project/Session 2/results/task5_sparse_differing_LOCAL.md
