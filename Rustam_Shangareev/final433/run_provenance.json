@@ -1,0 +1,14 @@
+{
+  "hub_run_id": "9ee2c594c6ba41bf9fe66ac9b34f7621",
+  "hub_state": "COMPLETED",
+  "notebook": "run_defence433_v2.ipynb",
+  "notebook_source_sha256": "0bcf9e642e6c097a1744ce3a3da62682cad00bd99897ea96ea18c62192032ec8",
+  "course_archive_sha256": "fbe7be43a5046d0364bbfbeb97356055fb71d0b1b797fe9f573aa5e79e9f06b8",
+  "candidate_order_sha256": "38fe7c3c7722013b52fd7442b1e1a771f4a7b38fae2584cf10d18e9eb2fcddb4",
+  "outputs_sha256": {
+    "encoder_dev_rewrites.zip": "ff827030528fd29a664c5ab91bf892f630ea844f780b594567ec592997d4a51c",
+    "official_433_metrics.json": "b096522e040b8b4bf24cf4ce0dcafd22844893d43f581e4002730cd4034609b4",
+    "dastan_inputs_433.zip": "dc92a1a17712e20dcf92b019f8fe9268d9e786f50264626bb04105f9e35da958",
+    "rankings_433_private.zip": "401954f5f8054fd8fcfd519a166f468755cf1373de28cae07412d29b6efbd5b2"
+  }
+}
