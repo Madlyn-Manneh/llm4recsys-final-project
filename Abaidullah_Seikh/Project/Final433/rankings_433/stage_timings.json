@@ -1,0 +1,132 @@
+{
+  "dev_encoder_rewrites": {
+    "requests": 709,
+    "max_new_tokens": 160,
+    "wall_seconds": 30.80076997797005,
+    "input_tokens": 72693,
+    "output_tokens": 26003,
+    "token_cap_count": 0,
+    "context_limit_errors": 0
+  },
+  "structured_history": {
+    "requests": 433,
+    "max_new_tokens": 60,
+    "wall_seconds": 137.98645649990067,
+    "input_tokens": 896093,
+    "output_tokens": 15618,
+    "token_cap_count": 0,
+    "context_limit_errors": 0
+  },
+  "fact_preserving_summary_generation": {
+    "requests": 433,
+    "max_new_tokens": 120,
+    "wall_seconds": 173.00475604413077,
+    "input_tokens": 331345,
+    "output_tokens": 49630,
+    "token_cap_count": 311,
+    "context_limit_errors": 0
+  },
+  "fact_preserving_summary": {
+    "requests": 433,
+    "max_new_tokens": 60,
+    "wall_seconds": 119.44420810090378,
+    "input_tokens": 715926,
+    "output_tokens": 15984,
+    "token_cap_count": 0,
+    "context_limit_errors": 0
+  },
+  "raw_history": {
+    "requests": 433,
+    "max_new_tokens": 60,
+    "wall_seconds": 147.9965662069153,
+    "input_tokens": 934275,
+    "output_tokens": 15982,
+    "token_cap_count": 0,
+    "context_limit_errors": 0
+  },
+  "qwen_summary_generation": {
+    "requests": 433,
+    "max_new_tokens": 120,
+    "wall_seconds": 161.2096604721155,
+    "input_tokens": 307963,
+    "output_tokens": 39612,
+    "token_cap_count": 33,
+    "context_limit_errors": 0
+  },
+  "qwen_summary": {
+    "requests": 433,
+    "max_new_tokens": 60,
+    "wall_seconds": 119.8012426882051,
+    "input_tokens": 705385,
+    "output_tokens": 16275,
+    "token_cap_count": 0,
+    "context_limit_errors": 0
+  },
+  "template_summary_generation": {
+    "requests": 0,
+    "wall_seconds": 0.941411643056199
+  },
+  "template_summary": {
+    "requests": 433,
+    "max_new_tokens": 60,
+    "wall_seconds": 117.16237068083137,
+    "input_tokens": 713990,
+    "output_tokens": 15589,
+    "token_cap_count": 1,
+    "context_limit_errors": 0
+  },
+  "d_profile_generation": {
+    "requests": 433,
+    "max_new_tokens": 120,
+    "wall_seconds": 175.8719934609253,
+    "input_tokens": 324552,
+    "output_tokens": 48098,
+    "token_cap_count": 168,
+    "context_limit_errors": 0
+  },
+  "d_profile": {
+    "requests": 433,
+    "max_new_tokens": 60,
+    "wall_seconds": 120.42331116902642,
+    "input_tokens": 714124,
+    "output_tokens": 16134,
+    "token_cap_count": 0,
+    "context_limit_errors": 0
+  },
+  "e_shuffled_profile_generation": {
+    "requests": 433,
+    "max_new_tokens": 120,
+    "wall_seconds": 170.9057063991204,
+    "input_tokens": 324552,
+    "output_tokens": 47996,
+    "token_cap_count": 181,
+    "context_limit_errors": 0
+  },
+  "e_shuffled_profile": {
+    "requests": 433,
+    "max_new_tokens": 60,
+    "wall_seconds": 120.19437056593597,
+    "input_tokens": 714052,
+    "output_tokens": 16203,
+    "token_cap_count": 0,
+    "context_limit_errors": 0
+  },
+  "course_ranker": {
+    "requests": 433,
+    "max_new_tokens": 512,
+    "wall_seconds": 709.8696773850825,
+    "input_tokens": 2952453,
+    "output_tokens": 51330,
+    "token_cap_count": 0,
+    "context_limit_errors": 74
+  },
+  "course_ranker_shuffled": {
+    "requests": 433,
+    "max_new_tokens": 512,
+    "wall_seconds": 709.9780610629823,
+    "input_tokens": 2952453,
+    "output_tokens": 51240,
+    "token_cap_count": 0,
+    "context_limit_errors": 74
+  }
+}
