@@ -1,0 +1,75 @@
+{
+  "team8_final_vs_latest_buy": {
+    "mean_delta": 0.027151453121436978,
+    "better": 201,
+    "same": 87,
+    "worse": 145
+  },
+  "identical_top10_with_latest_buy": 3,
+  "failure": {
+    "users_with_exactly_one_target_in_pool": 137,
+    "valid_summary_drops_raw_kept": 13,
+    "valid_summary_keeps_raw_dropped": 16,
+    "case_users_txt_lines": [
+      91,
+      101,
+      167,
+      185,
+      220,
+      225,
+      240,
+      312,
+      320,
+      322,
+      327,
+      383,
+      417
+    ],
+    "case": {
+      "users_txt_line": 91,
+      "targets_in_window": 4,
+      "targets_in_pool": 1,
+      "target_bought_before_cutoff": true,
+      "out_of_pool_targets_bought_before_cutoff": 2,
+      "cbf_rank": 2,
+      "cbf_ndcg": 0.24630238874073,
+      "arms": {
+        "raw_history": {
+          "rank": 2,
+          "ndcg": 0.24630238874073,
+          "fallback": false,
+          "parse_repaired": false
+        },
+        "qwen_summary": {
+          "rank": null,
+          "ndcg": 0.0,
+          "fallback": false,
+          "parse_repaired": false
+        },
+        "template_summary": {
+          "rank": 2,
+          "ndcg": 0.24630238874073,
+          "fallback": false,
+          "parse_repaired": false
+        },
+        "structured_history": {
+          "rank": 2,
+          "ndcg": 0.24630238874073,
+          "fallback": false,
+          "parse_repaired": false
+        },
+        "fact_preserving_summary": {
+          "rank": 1,
+          "ndcg": 0.3903800499921017,
+          "fallback": false,
+          "parse_repaired": false
+        }
+      },
+      "team8_final": {
+        "rank": 1,
+        "targets_in_top10": 3,
+        "ndcg": 0.7095272044910244
+      }
+    }
+  }
+}

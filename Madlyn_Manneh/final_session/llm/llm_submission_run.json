@@ -1,0 +1,21 @@
+{
+  "method": "team8_llm",
+  "variant": "fill_course",
+  "rows": 4330,
+  "ndcg_at_10": 0.5177207640526549,
+  "protocol_sha256": "6bd2b7ef52c4e213f82537c73247e8d920ffcaa8430bff7153015ec23ea764a9",
+  "predictions_sha256": "80e7f3cbb1ea3d0ac87c11538a27352f2e340c8fd604db8ac0f1cbb362e4aba6",
+  "paired_vs_baseline": {
+    "mean_delta": -0.011163186404369876,
+    "better": 5,
+    "same": 396,
+    "worse": 32
+  },
+  "matched_control": "fill_tfidf",
+  "paired_vs_matched_control": {
+    "mean_delta": -0.00022672492454786842,
+    "better": 2,
+    "same": 424,
+    "worse": 7
+  }
+}
