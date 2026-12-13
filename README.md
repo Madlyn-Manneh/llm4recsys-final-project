@@ -2,9 +2,9 @@
 
 Team members: Abaidullah Seikh (Dastan), Madlyn Manneh, Rustam Shangareev. Each member's work is in their own folder.
 
-**Submitted method: `team8_v4`**, a recency-weighted refinement of Latest buy. On the official FKN evaluation set it scores nDCG@10 = 0.06701449815266278 over all 500 users (Latest buy: 0.06422460274011026). It uses no LLM and no training.
+**Submitted method: `team8_llm`**, an LLM-based variant of our non-LLM baseline `team8_final`. On the official FKN evaluation set (433 users, package `FAR_Trans_GSB_FKN_Final_433_v2`) it scores nDCG@10 = **0.5177207640526549**. The baseline `team8_final` scores 0.5288839504570247 and Latest buy 0.5017324973355878.
 
-The LLM reranking experiments (RQ1, RQ2, RQ4) are comparisons reported in the paper, not the submitted method.
+Following the lecturer's clarification of 13 December 2026, the LLM is a design constraint: we submit the LLM-based variant that scored best on development, chosen by a rule committed before any score (`Madlyn_Manneh/final_session/llm/LLM_SELECTION_RULE.md`, commit `b43afa0`). The non-LLM baseline is kept for comparison. It scores higher, and the paper reports this as a negative result.
 
 Exact commit of the submission: the commit given in the team's hand-in.
 
@@ -12,113 +12,102 @@ Exact commit of the submission: the commit given in the team's hand-in.
 
 Requirements:
 
-- Python 3.10 or newer, standard library only. Tested with Python 3.12.10 on Windows 11 and Python 3.13 on Linux, with identical output.
-- The instructor's package `FAR_Trans_FKN_Final` (starter, evaluator, `users.txt`, `protocol.json`).
+- Python 3.10 or newer, standard library only. No GPU, model or training is needed to rank, because the Qwen rewrites are cached in the repository (section 2).
+- The instructor's package `FAR_Trans_GSB_FKN_Final_433_v2` (starter, evaluator, `users.txt`, `protocol.json`).
 - The FAR-Trans dataset from <https://researchdata.gla.ac.uk/1658/>: the folder that holds `transactions.csv`, `asset_information.csv`, `customer_information.csv` and `close_prices.csv`. The evaluator refuses files whose SHA-256 differs from `protocol.json`.
 
-Commands, from the repository root (replace the two paths):
+Commands, from the repository root (replace the two paths; on Windows PowerShell set `$env:PYTHONHASHSEED = "0"` instead of the prefix):
 
 ```bash
-python Madlyn_Manneh/session4/bench_variants.py official \
-  --package-dir /path/to/FAR_Trans_FKN_Final --data-dir /path/to/FAR-Trans \
-  --users-file /path/to/FAR_Trans_FKN_Final/users.txt --variant V4 --out-dir outputs/team8_v4
+PYTHONHASHSEED=0 python -B Madlyn_Manneh/final_session/llm/team8_llm.py \
+  --package-dir /path/to/FAR_Trans_GSB_FKN_Final_433_v2 --data-dir /path/to/FAR-Trans \
+  --fill-dir Madlyn_Manneh/final_session \
+  --rewrites-dir Madlyn_Manneh/final_session/llm/rewrites/2021-09-01 \
+  --out-dir outputs/team8_llm
 
-cd /path/to/FAR_Trans_FKN_Final
+cd /path/to/FAR_Trans_GSB_FKN_Final_433_v2
 python fkn_final_evaluate.py --data-dir /path/to/FAR-Trans \
-  --predictions /path/to/repo/outputs/team8_v4/predictions.csv
+  --predictions /path/to/repo/outputs/team8_llm/predictions.csv
 ```
 
 Expected results:
 
 | Item | Value |
 | --- | --- |
-| Rows | 5,000 (500 users x 10 distinct eligible ISINs), header `method,user_id,rank,ISIN`, method `team8_v4` |
-| `predictions.csv` SHA-256 | `938c91cbbbae73e106cc9c53a2967962f03098ce1c32ab4b530cf0524b812141` |
-| nDCG@10, all 500 users | 0.06701449815266278 |
-| nDCG@10, 71 users with eligible purchases | 0.47193308558213226 |
-| Protocol SHA-256 reported by the evaluator | `350165674ae34fbc8cad25051ee86eeae5930690bd96b4f6c65b6ef0af8e629d` |
+| Rows | 4,330 (433 users x 10 distinct eligible ISINs), header `method,user_id,rank,ISIN`, method `team8_llm` |
+| `predictions.csv` SHA-256 | `80e7f3cbb1ea3d0ac87c11538a27352f2e340c8fd604db8ac0f1cbb362e4aba6` |
+| nDCG@10, all 433 users | 0.5177207640526549 |
+| Protocol SHA-256 reported by the evaluator | `6bd2b7ef52c4e213f82537c73247e8d920ffcaa8430bff7153015ec23ea764a9` |
 
-Recorded outputs: `Madlyn_Manneh/session4/official_run.json` and `Madlyn_Manneh/session4/official_eval.json`. `predictions.csv` itself is not committed because it contains customer IDs.
+Recorded outputs: `Madlyn_Manneh/final_session/llm/team8_llm_run.json` (this command) and `Madlyn_Manneh/final_session/llm/llm_submission_run.json` (the selection run, which wrote the same file). `predictions.csv` itself is not committed because it contains customer IDs.
 
 ## 2. The method and its settings
 
-`bench_variants.py` (SHA-256 `0aee1cbb83aea4cf6ccb01d3d6e5fda67a71ebc7b242b74e204c816df5df0c66`) builds each user's list from Buy events strictly before the cutoff, under the starter's row policy (exact duplicate rows removed, negative transaction IDs excluded, eligible assets only):
+`team8_llm.py` builds each user's list from data strictly before 1 September 2021, under the starter's row policy (exact duplicate rows removed, negative transaction IDs excluded, eligible assets only):
 
-1. Previously bought eligible assets, ordered by a recency-weighted Buy count: each Buy adds 0.5^(age in days / 90). Ties go to the more recent Buy, then to ISIN order.
-2. Remaining slots are filled by popularity over the 90 days before the cutoff (distinct buyers), with ties broken by all-time popularity, then ISIN.
+1. **Repeat prefix (no LLM).** Previously bought eligible assets, ordered by a recency-weighted Buy count: each Buy adds 0.5^(age in days / 90). Ties go to the more recent Buy, then to ISIN order. At most 10 assets. This is the same prefix as `team8_final`.
+2. **Fill (LLM).** Remaining places are ranked by the course Encoder (`far_trans_llm_baselines/encoder.py`): a buy-count-weighted TF-IDF profile over the original asset descriptions combined (`combine_views`) with their Qwen paraphrases. Ties go to Buy popularity in the 90 days before the cutoff. 307 of the 433 users have 10 or more past assets, so the fill matters for 126 users.
 
-Fixed settings: 90-day half-life, 90-day popularity window, 10 items per user. Nothing is trained or tuned on the official labels.
+LLM settings for the paraphrases: `Qwen/Qwen3-1.7B`, revision `70d244cc86ccca08cf5af4e1e306ecf908b1ad5e`, the course Encoder's official prompt, float32, TF32 off, greedy decoding, thinking disabled, batch size 32, at most 160 new tokens. They were generated on one NVIDIA H100 80GB (Python 3.11.5, torch 2.9.1+cu128, transformers 4.57.6, SDPA attention). Notebook: `Rustam_Shangareev/final433/encoder_defence433_official.ipynb`; records: `encoder_official_metrics.json` and `encoder_dev_metrics.json` in the same folder.
 
-Fallback policy: none is needed. Every user receives 10 distinct eligible assets. Invalid outputs: 0. Fallbacks: 0.
+Cached rewrites: `Madlyn_Manneh/final_session/llm/rewrites/<cutoff>/` holds `original_text.json` and `generated_text.json` for the three development cutoffs and the official cutoff. They map ISINs to asset text and contain no customer data. `team8_llm.py` refuses to run if the original texts differ from the starter's descriptions of the eligible assets.
 
-## 3. How V4 was chosen
+Fallback policy: a rewrite that is empty or longer than 40 words is replaced by the original description (the course Encoder's rule). Invalid rewrites at 2021-09-01: 0 of 719 unique calls. Ranking needs no fallback: every user receives 10 distinct eligible assets. Invalid outputs: 0. Fallbacks: 0.
 
-The five candidates (V0 = Latest buy, V1 to V4) and the selection rule are in `Madlyn_Manneh/session4/BENCH_RULE.md` (SHA-256 `483b77a6d243e63d271f59a74be5c29d81008136febe2da96be1649a716ff432`). The rule was committed in `de2d566` before any development score was computed. The development results followed in `1a88254`.
+## 3. How `team8_llm` was chosen
 
-Development windows: the official users at cutoffs 2021-03-01, 2021-05-01 and 2021-07-01, each with 60 days of labels, all ending before the official cutoff. To repeat the selection:
+The rule (`LLM_SELECTION_RULE.md`, commit `b43afa0`) was committed before any score of the LLM variants, except the development mean of the Encoder fill, which an earlier report had shown. It selects, among four LLM-based variants, the one with the highest mean nDCG@10 over three development cutoffs (2021-03-01, 2021-05-01, 2021-07-01; 60-day windows ending before the official cutoff; 645, 567 and 397 users selected by the official rule). Knowledge rewrites were excluded, because the model's pretraining knowledge postdates every cutoff.
 
-```bash
-python Madlyn_Manneh/session4/bench_variants.py selftest --package-dir /path/to/FAR_Trans_FKN_Final \
-  --data-dir /path/to/FAR-Trans --users-file /path/to/FAR_Trans_FKN_Final/users.txt
-python Madlyn_Manneh/session4/bench_variants.py dev --package-dir /path/to/FAR_Trans_FKN_Final \
-  --data-dir /path/to/FAR-Trans --users-file /path/to/FAR_Trans_FKN_Final/users.txt \
-  --rule-file Madlyn_Manneh/session4/BENCH_RULE.md --out-dir outputs/dev
-```
+| Eligible variant | Development mean |
+| --- | ---: |
+| **Encoder fill (`team8_llm`)** | **0.547523** |
+| Rerank of the baseline's top 20, structured history | 0.528220 |
+| Rerank of the baseline's top 20, raw history | 0.519565 |
+| Encoder alone | 0.441726 |
+| Baseline `team8_final` (not eligible, no LLM) | 0.560115 |
 
-The `dev` command prints `SELECTED: V4`; the full results are in `Madlyn_Manneh/session4/dev/dev_results.json`.
+Results for all variants, with official scores and paired counts: `Madlyn_Manneh/final_session/llm/llm_summary.json` (commit `1f39c84`), produced by `llm/team8_explore.py`. Re-running that selection needs Rustam's private top-20 rerank files, which contain customer IDs and are not in the repository.
 
 ## 4. Timing
 
 | Stage | Time |
 | --- | --- |
 | Training | 0 s (none) |
-| End-to-end generation (data loading, ranking, writing `predictions.csv`) | 7.97 s on an AMD Ryzen 5 7430U laptop, Windows 11, Python 3.12.10 |
-| Preprocessing and caching | None: every run reads the four CSV files from scratch |
+| End-to-end generation with cached rewrites (data loading, ranking, writing `predictions.csv`) | 8.51 s on an AMD Ryzen 5 7430U laptop, Windows 11, Python 3.12.10 |
+| One-off rewrite generation for 2021-09-01 | 32.0 s on one H100 for 719 unique descriptions, plus 4.2 s model loading |
+| Preprocessing and caching | The rewrites are generated once per cutoff and cached; they do not depend on any user. Everything else is read from the four CSV files on every run. |
 
-## 5. LLM comparisons (not submitted)
+## 5. The non-LLM baseline `team8_final`
 
-Model: Qwen/Qwen3-1.7B, revision `70d244cc86ccca08cf5af4e1e306ecf908b1ad5e`. Settings: float32, TF32 off, greedy decoding, thinking disabled, seed 0, batch size 8, at most 120 summary tokens and 60 ranking tokens (512 for the supplied Ranker). Run on 4 x NVIDIA H100 80GB with torch 2.9.1+cu128, transformers 4.57.6 and Python 3.11.5.
-
-All arms rerank the same frozen 50 CBF candidates per user. An output that cannot be parsed into 10 distinct candidates falls back to the CBF top 10.
-
-| Arm | nDCG@10, all 500 | Fallbacks | Parse repairs | Context-limit errors | Owner |
-| --- | ---: | ---: | ---: | ---: | --- |
-| Structured history (RQ1) | 0.0370 | 4 | 1 | 0 | Dastan; run by Rustam |
-| Summary + own profile, D (RQ4) | 0.0364 | 1 | 0 | 0 | Madlyn; run by Rustam |
-| Qwen summary (RQ2; RQ4 arm C) | 0.0357 | 1 | 2 | 0 | Rustam |
-| Raw history (RQ2; RQ4 arm B) | 0.0345 | 2 | 0 | 0 | Rustam |
-| Supplied Ranker | 0.0337 | 133 | 0 | 7 | Rustam |
-| Fact-preserving summary (RQ1) | 0.0337 | 2 | 7 | 0 | Dastan; run by Rustam |
-| Summary + shuffled profile, E (RQ4) | 0.0336 | 3 | 0 | 0 | Madlyn; run by Rustam |
-| Template summary (RQ2) | 0.0335 | 1 | 0 | 0 | Rustam |
-| Supplied Ranker, shuffled presentation | 0.0278 | 139 | 0 | 7 | Rustam |
-| CBF order (matched control) | 0.0351 | - | - | - | starter |
-
-The instructor's reference score for the supplied Ranker is 0.0350.
-
-Reproduction commands for the GPU runs: see `Rustam_Shangareev/session4/README.md` (commits `9704f1d`, `d6f4f05`). From the repository root:
+Same prefix, with the fill ranked by item-item collaborative filtering instead of the Encoder. Chosen on the same development cutoffs by `Madlyn_Manneh/final_session/FILL_RULE.md` (committed in `afca249` before any development score; results in `aec0121`).
 
 ```bash
-python Rustam_Shangareev/session4/reproduce.py \
-  --course-archive /path/to/FAR_Trans_FKN_Final.zip --data-dir /path/to/FAR-Trans \
-  --model-dir /path/to/Qwen3-1.7B-70d244cc --output-dir /tmp/team8-official-replay
+PYTHONHASHSEED=0 python -B Madlyn_Manneh/final_session/team8_fill.py official \
+  --package-dir /path/to/FAR_Trans_GSB_FKN_Final_433_v2 --data-dir /path/to/FAR-Trans \
+  --prefix weighted --cap 10 --fill itemcf --method team8_final --out-dir outputs/team8_final
 ```
 
-It needs four GPUs (CUDA 12.8, torch 2.9.1, transformers 4.57.6); `--prepare-only` verifies the inputs and freezes the candidate pool without a GPU. Results: `Rustam_Shangareev/session4/official_summary.json` and `rq4_official_summary.json`.
+Expected: `predictions.csv` SHA-256 `e8beba1bde9511b11ff4368f9d75cd7d1ee995e9c419b0ac7882ca6dff9578d6`, nDCG@10 0.5288839504570247, 6.8 s end to end. Records: `official_run.json`, `official_eval.json`. Ablations of the prefix weighting and the fill: `report/report_summary_final.json` (commits `b272cb4`, `c5fca49`).
 
-Repeat-first comparisons on these rankings (B1 0.0608, C+R-all 0.0594): `Abaidullah_Seikh/Project/Final` (commit `0d19f57`). The plan is in `PLAN_OFFICIAL_COMPARISON.md`; run `python Abaidullah_Seikh/Project/Final/scripts/official_repeat_first.py gates`, then the same command with `finish`. Results: `Abaidullah_Seikh/Project/Final/results/official_comparison.json`. These rankings passed the starter's format check but were not run through the instructor's evaluator.
+## 6. Other LLM comparisons in the paper
 
-Independent checks: the nine GPU ranking files in the table above were re-scored with the instructor's evaluator, with matching scores and flag counts (`Madlyn_Manneh/session4/checks/`, commit `15e43fe`). The V4 versus Latest buy paired counts are in `Madlyn_Manneh/session4/checks/v4_vs_latest_buy.json` (commit `e48b947`).
+- Reading the customer's history (raw, summaries, structured, risk profiles, supplied Ranker) on the starter's 50 CBF candidates: `Rustam_Shangareev/final433/` (`official_433_metrics.json`, `reranking_section.md`; commits `ba32fed`, `9d8a7f5`).
+- Repeat-first rule on those rankings and its CBF control: `Abaidullah_Seikh/Project/Final433/` (`results/official_433.json`; commits `d3115cc`, `e552880`).
+- Failure-case figures: `Madlyn_Manneh/final_session/llm/paper_checks.json` (commit `1f39c84`).
 
-## 6. Data and privacy
+All official numbers were produced by the instructor's evaluator on files with 4,330 rows.
 
-No credentials are stored in this repository. The submitted `predictions.csv` and the GPU ranking files are kept out of the repository. `Abaidullah_Seikh/Project/Final/outputs/` does contain per-user prediction, context and response files with the pseudonymous customer IDs of the public FAR-Trans dataset; the FAR-Trans CSV files themselves are also in the repository.
+## 7. Data and privacy
 
-## 7. Repository map
+No credentials are stored in this repository. The submitted `predictions.csv`, the GPU ranking files and other per-user outputs of the final runs are kept out of the repository. Folders from earlier sessions (`Abaidullah_Seikh/Project/Session 2`, `Session 3`, `Madlyn_Manneh/outputs`) still contain per-user files with the pseudonymous customer IDs of the public FAR-Trans dataset, and the FAR-Trans CSV files are also in the repository.
+
+## 8. Repository map
 
 | Folder | Contents |
 | --- | --- |
-| `Abaidullah_Seikh/Project/` | Dastan: Sessions 1 to 3, RQ1 (structured vs fact-preserving summaries, repeat-first rules); `Final/`: official repeat-first comparison |
-| `Madlyn_Manneh/` | Madlyn: Sessions 1 to 3, RQ4 (profile fields in the summary); `session4/`: submitted method, selection rule, checks |
-| `paper/` | The team paper (`team8_paper.md`) |
-| `Rustam_Shangareev/` | Rustam: Sessions 2 and 3, RQ2 (raw vs summary vs template); `session4/`: official GPU runs for RQ1, RQ2, RQ4 and the supplied Ranker |
+| `Madlyn_Manneh/final_session/` | Baseline `team8_final` (`team8_fill.py`, `FILL_RULE.md`, development and official records, ablations) |
+| `Madlyn_Manneh/final_session/llm/` | Submitted `team8_llm` (`team8_llm.py`, cached rewrites), the LLM selection rule, all LLM-variant results, failure-case figures |
+| `Rustam_Shangareev/final433/` | GPU runs on the 433 users: history and profile arms, supplied Ranker, Encoder rewrites, top-20 reranks, knowledge rewrites |
+| `Abaidullah_Seikh/Project/Final433/` | Repeat-first comparisons on the 433 users |
+| `paper/` | The Session 4 team paper (`team8_paper.md`); the final paper is submitted as a PDF |
+| Earlier sessions | Each member's Session 1 to 4 work, kept as submitted |

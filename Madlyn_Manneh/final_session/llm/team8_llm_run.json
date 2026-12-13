@@ -1,0 +1,24 @@
+{
+  "method": "team8_llm",
+  "variant": "fill_course (LLM_SELECTION_RULE.md)",
+  "cutoff": "2021-09-01",
+  "users": 433,
+  "data_rows": 4330,
+  "generation_seconds_end_to_end_cached_rewrites": 8.513352899986785,
+  "training_seconds": 0,
+  "fallbacks": 0,
+  "invalid_outputs": 0,
+  "predictions_sha256": "80e7f3cbb1ea3d0ac87c11538a27352f2e340c8fd604db8ac0f1cbb362e4aba6",
+  "script_sha256": "bfee8d233eec3803905c2ad5d4e53b95298fe9b00c719cbe3e0c429c6e96dace",
+  "fill_script_sha256": "819627a8b53402db893d4b80ad3b126a54252400f6ceb9e7223953049cab90de",
+  "original_text_sha256": "c0be5207710186bc8ef00d52afc9ac46017816a7146b7121b2e014b759978638",
+  "generated_text_sha256": "1f7850cde9b1c39f2e377ff7299d7bab47d3e924ae5ec87a07340962f07cfee0",
+  "rewrites": {
+    "model": "Qwen/Qwen3-1.7B",
+    "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+    "rewrite_calls_2021_09_01": 719,
+    "rewrite_seconds_h100": 32.0,
+    "invalid_rewrites": 0,
+    "note": "Rewrites generated once by Rustam on one H100 (float32, greedy, thinking off, batch 32, 160 new tokens), cached as generated_text.json and reused here."
+  }
+}
