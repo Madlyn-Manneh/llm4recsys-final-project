@@ -1,0 +1,440 @@
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+\usepackage{cite}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,fit,calc}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+\def\UrlBreaks{\do\/\do\_\do-\do.}
+\newif\ifreviewcopy
+\reviewcopyfalse
+\newcommand{\code}[1]{\texttt{\small #1}}
+\newcommand{\base}{\textsc{RepeatCF}}
+\newcommand{\llmsub}{\textsc{RepeatCF-LLMText}}
+
+\begin{document}
+
+\title{Where Does a Small LLM Help in Financial Asset Recommendation? Matched Comparisons Against a Repeat-Aware Baseline on FAR-Trans}
+
+\author{
+\IEEEauthorblockN{Madlyn Manneh}
+\IEEEauthorblockA{\textit{Faculty of Computer Science} \\
+\textit{HSE University}\\
+Moscow, Russia}
+\and
+\IEEEauthorblockN{Abaidullah Seikh}
+\IEEEauthorblockA{\textit{Faculty of Computer Science} \\
+\textit{HSE University}\\
+Moscow, Russia}
+\and
+\IEEEauthorblockN{Rustam Shangareev}
+\IEEEauthorblockA{\textit{Faculty of Computer Science} \\
+\textit{HSE University}\\
+Moscow, Russia}
+}
+
+\maketitle
+
+\begin{abstract}
+We study how a small language model can be used to recommend financial assets, and require the deployed recommender to contain an LLM component. Every LLM-based variant is compared with our strongest non-LLM policy under the same conditions. The data is the FAR-Trans evaluation set: 433 customers, 785 eligible assets, and purchases in the 60 days after 1 September 2021. The non-LLM baseline, \base, ranks a customer's past assets by a recency-weighted Buy count and fills the remaining places by item-item collaborative filtering. It scores 0.5289 nDCG@10, above Latest buy (0.5017). We test Qwen3-1.7B (1.7 billion parameters) in four roles: reranking the baseline's top 20, rewriting asset descriptions for a text ranker used as the baseline's fill or on its own, and reading the customer's history to rerank 50 content-based candidates. A selection rule that used no official labels, fixed when one candidate's development mean was already known but before the others were scored, chose the text-ranker fill, the best LLM variant on development, as our submitted model (\llmsub, 0.5177). It is below the baseline ($-0.0112$, 95\% CI $[-0.0159,-0.0069]$) and its difference from its own no-rewrite control ($-0.0002$, CI $[-0.0012,+0.0006]$) is not distinguishable from zero. The rewrites help most where text decides the whole ranking: +0.0047 over original-text TF-IDF, ahead in all three development windows, although the official interval includes zero. Inside the baseline, the fill decides the list for only 126 of 433 users. Reranking the baseline's top 20 lowers nDCG@10 by 0.037 (CI $[-0.046,-0.028]$), although 196 users had a purchase in positions 11--20: it gains new-asset purchases but loses more repeat purchases. Under these conditions, the LLM methods we tested did not improve on a repeat-aware baseline.
+\end{abstract}
+
+\begin{IEEEkeywords}
+recommender systems, large language models, financial asset recommendation, FAR-Trans, repeat consumption, matched controls
+\end{IEEEkeywords}
+
+\section{Introduction}
+A retail bank wants to suggest the assets its customers will buy next and asks how a small open language model could contribute. Large language models (LLMs) can read a customer's history as text and rank candidates without training~\cite{hou2024llmrank}, but a deployed recommender must also be cheap, auditable and better than what simple rules already achieve. We therefore require the recommender to contain an LLM component, keep our strongest non-LLM policy as the baseline, and compare every LLM-based variant with it on the same users, cutoff and evaluation script.
+
+Our research question is: \emph{where in a recommendation pipeline does a 1.7B-parameter LLM add value on FAR-Trans?} We test three places. The LLM can rerank a strong candidate list, write asset text for a content-based ranker, or read the customer's history before ranking. Each variant is measured against a matched control that differs only in the LLM's part, and against the baseline.
+
+Prior work does not settle this question because of what the benchmark rewards. In the evaluation set, 397 of 433 customers bought again an asset they had bought before the cutoff. LLM recommendation studies usually rank new items~\cite{hou2024llmrank,ramos2024upr,gao2025langptune}, and the original FAR-Trans benchmark removes repeats~\cite{sanzcruzado2024fartrans}. A repeat-aware baseline is therefore both strong and easy to explain, and the LLM has to add something on top of it.
+
+Our contributions are:
+\begin{enumerate}
+\item A matched comparison of four LLM roles against a repeat-aware non-LLM baseline. Every official number comes from the benchmark's evaluation script on 433 users, and the submitted LLM variant was chosen by a rule fixed before the remaining development scores were seen, without official labels.
+\item Evidence on where the LLM's signal shows and where it is diluted. Rewritten asset text gives a small, uncertain gain to a ranker that relies on text alone, but inside the baseline the fill decides the list for only 126 users. A breakdown into repeat and new-asset purchases shows what each intervention trades.
+\item A failure analysis on the evaluation set, with every number traced to a commit, a command and a file hash.
+\end{enumerate}
+
+\section{Related Work}
+\textbf{FAR-Trans and classical methods.} FAR-Trans is a public dataset of a European bank's customers, assets, transactions and prices~\cite{sanzcruzado2024fartrans}. Its original benchmark predicts new-to-user acquisitions and filters out repeats. Among 11 methods, LightGCN led nDCG@10 (0.3404), followed by popularity (0.2710) and association rules (0.2556). Predicting purchases and finding profitable assets are different goals~\cite{sanzcruzado2026investors}; we measure purchases only. Our baseline builds on item-based collaborative filtering~\cite{sarwar2001item}, random walks on the user-item graph~\cite{cooper2014random} and the known strength of repeat consumption~\cite{anderson2014repeat}. TIFU-KNN blends a user's own temporal item frequencies with those of similar users instead of reserving fixed slots for repeats~\cite{hu2020tifu}, a soft alternative to our hard prefix.
+
+\textbf{What LLMs have done well in recommendation.} Across studies, zero-shot ranking was the weakest use of an LLM. LLMs rank candidates zero-shot but use history order poorly and are biased by candidate position and popularity~\cite{hou2024llmrank}. In rating prediction, zero-shot LLMs only matched predicting the average, while fine-tuned ones matched or beat collaborative filtering~\cite{kang2023rating}. TALLRec found that in-context prompting failed and that tuning on a few hundred examples beat sequential baselines~\cite{bao2023tallrec}. LlamaRec lets a cheap retriever find candidates and a tuned LLM rank them, so retrieval sets the ceiling~\cite{yue2023llamarec}. Enriching item text worked without tuning: LLM-Rec showed that original plus LLM-rewritten descriptions improve content-based recommenders~\cite{lyu2024llmrec}. Natural-language user profiles add transparency~\cite{ramos2024upr}, but in LangPTune's own ablation the direct history scored above a 512-token profile (NDCG@20 0.0543 vs 0.0494)~\cite{gao2025langptune}. The one LLM result on FAR-Trans, FLARKO, fine-tunes Qwen3 with knowledge graphs and reports Hits@3 on purchases with positive returns~\cite{spadea2025flarko}.
+
+\textbf{Closest prior work and what we change.} For our submitted variant, the closest prior work is LLM-Rec's item-text enrichment~\cite{lyu2024llmrec}, available for this benchmark as a reference LLM baseline (the \emph{Encoder}) that ranks all eligible assets by TF-IDF over original and Qwen3-1.7B-rewritten descriptions. It scores 0.3537 against 0.3499 for its original-text control. We keep the Encoder unchanged and use it only for the places left after a repeat-aware prefix, and ask whether its gain survives inside a strong policy where repeats count. For reranking, the closest prior work is zero-shot LLM ranking~\cite{hou2024llmrank}. We change the candidate list from content-based candidates to the baseline's own top 20, whose first ten already score 0.5289 and whose best possible order would score 0.7781.
+
+\section{Data and Evaluation Protocol}
+\subsection{Evaluation set}
+We use the FAR-Trans evaluation release \code{FAR\_Trans\_GSB\_FKN\_Final\_433\_v2} (protocol SHA-256 \code{6bd2b7ef\dots}). Inputs are strictly before the cutoff $t_c=$ 1 September 2021. Targets are the eligible assets a customer bought from 1 September to 31 October 2021 (end exclusive). Exact duplicate rows and reconstructed initial positions are excluded, and repeat purchases count as targets. The release fixes 433 users: each has an as-of profile, a Buy from June to August 2021, and at least three distinct eligible assets bought in the window. This is a buyer-conditioned benchmark, not a sample of all customers.
+
+\subsection{Development cohorts}
+All choices were made on development cohorts built with the same selection rule at three earlier cutoffs (Table~\ref{tab:cohorts}). Every development window ends before the evaluation cutoff, and at 1 September 2021 the rule reproduces the official user list exactly. Official labels were never used to choose or tune anything.
+
+\begin{table}[t]
+\caption{Cohorts. All use 60-day windows and the same user selection rule.}
+\label{tab:cohorts}
+\centering\small
+\begin{tabular}{@{}llrrl@{}}
+\toprule
+Cohort & Cutoff & Users & Assets & Use \\
+\midrule
+Dev 1 & 2021-03-01 & 645 & 757 & Selection \\
+Dev 2 & 2021-05-01 & 567 & 764 & Selection \\
+Dev 3 & 2021-07-01 & 397 & 774 & Selection \\
+Official & 2021-09-01 & 433 & 785 & Reporting only \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Metric and statistics}
+The metric is unrounded mean nDCG@10 over all users. For a user with target set $T_u$ and ranked list $L_u$,
+\begin{equation}
+\mathrm{nDCG@10}(u)=\frac{\sum_{k=1}^{10}\mathbb{1}[L_u(k)\in T_u]/\log_2(k+1)}{\sum_{k=1}^{\min(|T_u|,10)}1/\log_2(k+1)}.
+\end{equation}
+Every official number in this paper was produced by the release's evaluation script on a file of 4,330 rows. Development numbers use the same nDCG function and are labelled as development. Paired differences are reported as better/same/worse user counts and, for the main contrasts, as 95\% percentile intervals from 10,000 user-level bootstrap resamples (seed 0). These intervals describe uncertainty over the users of this cohort and cutoff, not stability across institutions or market periods.
+
+\section{Methods}
+\subsection{Non-LLM baseline (\base)}
+\base\ ranks all 785 eligible assets in two steps using only pre-cutoff data and no training.
+
+\emph{Repeat prefix.} Each eligible asset $i$ that user $u$ bought before $t_c$ receives a recency-weighted Buy count
+\begin{equation}
+w(u,i)=\sum_{b\in B(u,i)}0.5^{(t_c-t_b)/90},
+\end{equation}
+where $B(u,i)$ are the user's Buys of $i$ and $t_b$ their dates in days. These assets fill the top of the list, at most ten, ordered by $w$, then by latest Buy, then by ISIN.
+
+\emph{Fill.} Remaining places go to item-item collaborative filtering~\cite{sarwar2001item}. With $U_i$ the set of customers who bought $i$ before $t_c$,
+\begin{equation}
+\mathrm{sim}(i,j)=\frac{|U_i\cap U_j|}{\sqrt{|U_i|\,|U_j|}},\qquad s(u,j)=\frac{1}{|I_u|}\sum_{i\in I_u}\mathrm{sim}(i,j),
+\end{equation}
+where $I_u$ are the user's past assets. Ties are broken by Buy popularity in the 90 days before $t_c$. 307 of the 433 users have ten or more past assets, so the fill only matters for the other 126.
+
+A rule committed before any development score chose this design among four fills (90-day popularity, item-CF, a three-step random walk P3~\cite{cooper2014random}, and TF-IDF over asset descriptions) and three prefix caps (10, 7, 5). Item-CF and P3 beat the popularity fill in all three windows, item-CF had the highest mean, and caps of 7 and 5 were worse for every fill (Fig.~\ref{fig:caps}).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figs/fig_caps.pdf}
+\caption{Baseline design on development: mean nDCG@10 over the three windows by prefix cap and fill. Shorter prefixes lose for every fill, so past assets should fill the list whenever a user has enough of them.}
+\label{fig:caps}
+\end{figure}
+
+\subsection{LLM roles}
+All LLM runs use one model, \code{Qwen/Qwen3-1.7B} (1.7 billion parameters, revision \code{70d244cc\dots}), with float32 weights, greedy decoding and thinking disabled, on one NVIDIA H100. We restrict ourselves to models below 8 billion parameters, so that differences reflect design rather than scale. An invalid output falls back to the matched control's list. Fig.~\ref{fig:pipeline} shows where each role enters the pipeline, and Table~\ref{tab:roles} lists the controls.
+
+\begin{figure}[t]
+\centering
+\resizebox{\columnwidth}{!}{%
+\begin{tikzpicture}[font=\scriptsize, node distance=3.5mm,
+  box/.style={draw=gray!70, rounded corners=1.5pt, align=center, minimum height=6.5mm, inner sep=2pt, fill=white},
+  llm/.style={box, draw=blue!70!black, fill=blue!7},
+  arr/.style={-{Stealth[length=1.6mm]}, gray!70!black}]
+\node[box] (hist) {Pre-cutoff Buy\\history};
+\node[box, right=of hist] (prefix) {Repeat prefix\\(recency-weighted, $\le$10)};
+\node[box, right=of prefix] (fill) {Fill: item-CF\\(baseline)};
+\node[box, below=5mm of fill] (top) {Top-10 list};
+\node[llm, above=4mm of fill] (enc) {(a) Fill by Encoder over\\LLM-rewritten text};
+\node[llm, left=of top, xshift=-6mm] (rer) {(c) LLM reranks\\the baseline's top 20};
+\node[box, below=5mm of hist] (cbf) {50 CBF\\candidates};
+\node[llm, below=4mm of cbf] (read) {(d) LLM reads history,\\reranks the 50};
+\node[llm, below=4mm of top] (alone) {(b) Encoder alone\\over all 785 assets};
+\draw[arr] (hist) -- (prefix); \draw[arr] (prefix) -- (fill); \draw[arr] (fill) -- (top);
+\draw[arr, blue!70!black, dashed] (enc) -- (fill);
+\draw[arr, blue!70!black, dashed] (rer) -- (top);
+\draw[arr] (hist) -- (cbf); \draw[arr, blue!70!black, dashed] (cbf) -- (read);
+\end{tikzpicture}}
+\caption{Where the LLM enters (blue, dashed). (a) replaces the baseline's fill and is the submitted variant; (b) uses the same text ranker alone; (c) reorders the baseline's own top 20; (d) reorders 50 content-based candidates given different views of the history.}
+\label{fig:pipeline}
+\end{figure}
+
+\begin{table}[t]
+\caption{LLM roles and their matched controls.}
+\label{tab:roles}
+\centering\footnotesize
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.23\columnwidth}>{\raggedright\arraybackslash}p{0.4\columnwidth}>{\raggedright\arraybackslash}p{0.27\columnwidth}@{}}
+\toprule
+Role & What the LLM does & Matched control \\
+\midrule
+(a) Encoder fill: \llmsub\ (submitted) & Baseline prefix; fill ranked by the Encoder, TF-IDF over original plus Qwen-rewritten descriptions & Same prefix, TF-IDF fill on original text \\
+(b) Encoder alone & The Encoder ranks all 785 assets & Original-text TF-IDF \\
+(c) Rerank of top 20 & Qwen returns a top 10 from the baseline's first 20, given raw or structured history & The baseline (first ten of the same 20) \\
+(d) Reading the history & Qwen reorders 50 CBF candidates given raw history, a summary, a template, structured facts, a fact-preserving summary, or a risk profile; also the reference LLM Ranker & The unchanged CBF order (0.192016) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The top 20 used by role (c) extends the baseline's list: the first ten are the baseline's submitted list, and the next ten are the highest item-CF fill scores among the remaining eligible assets. For a user with more than ten past assets, the past assets beyond the tenth compete in that fill by their item-CF score, not by recency weight.
+
+Our Encoder runs the released code unchanged, with rewrites we regenerated using the same model, revision and prompt (Section~\ref{sec:repro}). The regenerated texts differ from the release's cached ones for some assets, which is why our standalone Encoder scores 0.354560 against the reference 0.353697.
+
+Role (d) also includes a deterministic repeat-first rule applied after the LLM (B1), with the same rule on the plain CBF order as its control. Knowledge rewrites, in which Qwen describes each asset from facts in its pretraining, were scored but excluded from selection: that knowledge postdates every cutoff.
+
+The reranking control in role (d) is the unchanged order of the exact candidates the LLM saw (0.192016). It differs from the release's CBF reference (0.191892) because the two top-10 lists differ for 12 users: 9 have the same assets in another order and 3 have different assets.
+
+\subsection{Selection protocol}
+\code{LLM\_SELECTION\_RULE.md} was committed before any score of roles (a)--(c) existed, except the development mean of (a), which an earlier report had shown. The submitted model is the eligible variant, (a), (b) or either form of (c), with the highest three-window development mean. Role (d) has no run on our development cohorts and was not eligible.
+
+\section{Results}
+\subsection{LLM roles against the baseline}
+No LLM variant beats the baseline, on development or on the evaluation set (Table~\ref{tab:main}, Fig.~\ref{fig:official}).
+
+\begin{table*}[t]
+\caption{LLM roles against the baseline. Development: mean over three windows, with the number of windows above the matched control in brackets. Official: 433 users, scored by the release's evaluation script. $\Delta$ columns give the mean difference and better/same/worse user counts.}
+\label{tab:main}
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.27\textwidth}rr>{\raggedright\arraybackslash}p{0.27\textwidth}>{\raggedright\arraybackslash}p{0.16\textwidth}@{}}
+\toprule
+Variant & Dev mean & Official nDCG@10 & $\Delta$ vs matched control & $\Delta$ vs baseline \\
+\midrule
+\textbf{Baseline \base\ (no LLM)} & 0.5601 & \textbf{0.528884} & --- & --- \\
+\textbf{(a) Encoder fill = \llmsub\ (submitted)} & 0.5475 (1/3) & \textbf{0.517721} & $-0.0002$ vs TF-IDF fill (2/424/7) & $-0.0112$ (5/396/32) \\
+(c) Rerank of top 20, structured history & 0.5282 (0/3) & 0.491808 & $-0.0371$ (54/245/134) & same as control \\
+(c) Rerank of top 20, raw history & 0.5196 (0/3) & 0.490788 & $-0.0381$ (82/196/155) & same as control \\
+(b) Encoder alone & 0.4417 (3/3) & 0.354560 & $+0.0047$ vs original-text TF-IDF (145/208/80) & $-0.1743$ \\
+Knowledge rewrites, fill (not eligible) & 0.5485 (2/3) & 0.517594 & $-0.0004$ vs TF-IDF fill (5/423/5) & $-0.0113$ \\
+Knowledge rewrites, Encoder alone (not eligible) & 0.4484 (3/3) & 0.363569 & $+0.0137$ vs original-text TF-IDF (166/157/110) & $-0.1653$ \\
+\midrule
+\multicolumn{5}{@{}p{0.97\textwidth}@{}}{\footnotesize Controls: TF-IDF fill 0.5480 (dev) and 0.517947 (official); original-text TF-IDF 0.4382 and 0.349868 (equal to the release's reference); reference Encoder 0.353697.} \\
+\multicolumn{5}{@{}p{0.97\textwidth}@{}}{\footnotesize Classical references (official): Popularity 0.216381, CBF 0.191892, Latest buy 0.501732, Latest buy or sell 0.487530.} \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figs/fig_official.pdf}
+\caption{Official nDCG@10 (433 users) for the LLM variants (blue), the non-LLM baseline (orange), and their controls and references (grey).}
+\label{fig:official}
+\end{figure*}
+
+\emph{The submitted model.} Following the rule, we submit the Encoder fill (a) as \llmsub. It was the eligible variant with the highest development mean, 0.0126 below the baseline. On the evaluation set it is 0.0112 below the baseline and equal to its no-rewrite control for 424 of 433 users. Most of this gap comes from replacing item-CF with a text-based fill, not from the rewrites: the original-text TF-IDF fill is already 0.0109 below the baseline, and the rewrites change the score by only $-0.0002$. Fig.~\ref{fig:dev} shows that the ranking of the variants was the same in every development window.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figs/fig_dev.pdf}
+\caption{Development nDCG@10 per window (users in brackets). The Encoder fill and the TF-IDF fill nearly coincide; both reranks lose to the baseline in every window.}
+\label{fig:dev}
+\end{figure}
+
+\emph{Where the LLM helps.} When text decides the whole ranking, the Qwen rewrites help a little. The Encoder beat its original-text control in all three development windows and by 0.0047 officially (145 users better, 80 worse), close to the reference Encoder's +0.0038, but the official 95\% interval, $[-0.0007,+0.0100]$, includes zero. Inside the baseline, the same signal reaches few users. The repeat prefix fills the whole list for 307 users. The rewrite changed the list of 75 users but the score of only 9, because the assets it moved were rarely purchases. Among the 126 users with open slots, the effect is $-0.0008$ (CI $[-0.0039,+0.0022]$), with no trend across 1--3, 4--6 and 7--10 open slots (Table~\ref{tab:uncert}). The knowledge rewrites show the same pattern more strongly (+0.0137 alone, $-0.0004$ as the fill), but may draw on facts from after the cutoff.
+
+\emph{Where it hurts.} Reranking the baseline's top 20 lost in every development window and cost about 0.037 officially. The pool had room to improve (Fig.~\ref{fig:headroom}): 196 users had a purchase in positions 11--20, and the best order of the 20 would score 0.7781. The model left the baseline's top 10 unchanged for 194 users with structured history and 114 with raw history. When it changed the list, it made it worse more often than better (Fig.~\ref{fig:paired}). Against the baseline's first ten, the structured-history rerank removed 154 purchases from the top 10 and promoted 50 from positions 11--20; with raw history the counts were 201 and 71. Table~\ref{tab:types} shows the trade: the reranks raise nDCG on new-asset purchases (0.037--0.040 against 0.031) but lose more on repeat purchases (0.632 and 0.628 against 0.686), which 397 of the 433 users make. Online, the rerank took 108.7\,s (structured) or 116.3\,s (raw) for 433 users on one H100, plus 3.9\,s to load the model, against 6.8\,s on a CPU for the whole baseline.
+
+\begin{table}[t]
+\caption{Uncertainty of the main contrasts (official): mean paired difference, 95\% user-level bootstrap interval, better/same/worse users, and users whose ordered top-10 list changed.}
+\label{tab:uncert}
+\centering\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.33\columnwidth}rlrr@{}}
+\toprule
+Contrast & $\Delta$ & 95\% CI & B/S/W & Lists \\
+\midrule
+\multicolumn{5}{@{}l}{\emph{All 433 users}} \\
+\llmsub\ $-$ baseline & $-0.0112$ & $[-0.0159,-0.0069]$ & 5/396/32 & 123 \\
+\llmsub\ $-$ TF-IDF fill & $-0.0002$ & $[-0.0012,+0.0006]$ & 2/424/7 & 75 \\
+Encoder $-$ original TF-IDF & $+0.0047$ & $[-0.0007,+0.0100]$ & 145/208/80 & 424 \\
+Rerank (structured) $-$ baseline & $-0.0371$ & $[-0.0462,-0.0283]$ & 54/245/134 & 239 \\
+Rerank (raw) $-$ baseline & $-0.0381$ & $[-0.0483,-0.0281]$ & 82/196/155 & 319 \\
+Baseline $-$ Latest buy & $+0.0272$ & $[+0.0141,+0.0404]$ & 201/87/145 & 430 \\
+\midrule
+\multicolumn{5}{@{}l}{\emph{126 users with open fill slots}} \\
+\llmsub\ $-$ baseline & $-0.0384$ & $[-0.0533,-0.0246]$ & 5/89/32 & 123 \\
+\llmsub\ $-$ TF-IDF fill & $-0.0008$ & $[-0.0039,+0.0022]$ & 2/117/7 & 75 \\
+Encoder $-$ original TF-IDF & $+0.0086$ & $[+0.0000,+0.0173]$ & 27/84/15 & 118 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\caption{nDCG@10 of the same official top-10 lists, with targets restricted to repeat purchases (assets bought before the cutoff; 397 users) or to new-asset purchases (316 users). Each column uses its own users and its own ideal DCG, so the columns do not add up to overall nDCG, and neither column corresponds to the original repeat-excluding FAR-Trans protocol.}
+\label{tab:types}
+\centering\footnotesize
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Method & Repeat & New asset \\
+\midrule
+Baseline \base & 0.686 & 0.031 \\
+\llmsub\ (submitted) & 0.686 & 0.011 \\
+TF-IDF fill (control) & 0.686 & 0.011 \\
+Rerank of top 20, structured & 0.632 & 0.037 \\
+Rerank of top 20, raw & 0.628 & 0.040 \\
+Latest buy & 0.658 & 0.014 \\
+Encoder alone & 0.457 & 0.027 \\
+Original-text TF-IDF & 0.449 & 0.028 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:types} also explains the submitted model's gap to the baseline. Both share the same repeat prefix, so they tie on repeat purchases; on new assets, a text-based fill (0.011) is far weaker than item-CF (0.031).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figs/fig_headroom.pdf}
+\caption{Ranking headroom in the two candidate pools. The 50 CBF candidates cap any reorder at 0.360, because only 289 users have a purchase among them. The baseline's top 20 could reach 0.778, but the LLM reorder scores below the baseline's own order. Best LLM rerank: raw history for the CBF pool (the reference Ranker is excluded because 373 of its lists are the CBF order) and structured history for the top 20.}
+\label{fig:headroom}
+\end{figure}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figs/fig_paired.pdf}
+\caption{Per-user outcomes of the main paired comparisons (first minus second, 433 users). Most users are unaffected; where an LLM variant changes the outcome, it is worse more often than better, except for the Encoder used alone.}
+\label{fig:paired}
+\end{figure*}
+
+\subsection{Reading the history (role d)}
+Table~\ref{tab:history} reruns our earlier study on the 433 users. No condition beats the unchanged CBF order except the reference LLM Ranker. That run is better described as a policy that keeps the CBF order for 373 users (74 at the context limit) and reorders about 60, so its +0.0066 is not evidence of a reliable reranker. We did not record which order the shuffled run restores on fallback, so we do not read its lower score as a position effect alone. Replacing raw history with a Qwen summary cost 0.0134 (69 better, 87 worse), whereas it gained 0.0011 on an earlier 500-user list: we found no consistent benefit. Structured history and the fact-preserving summary tied (+0.0004; 74 better, 291 same, 68 worse), so how the facts were presented did not matter either. Adding the user's own risk profile cost 0.0046 (64/300/69), and another user's profile cost a further 0.0074. The repeat-first rule applied after the LLM (B1, 0.4742) ties its plain-CBF control (0.4762) for 423 users.
+
+\begin{table}[t]
+\caption{Reading the history: the same 50 CBF candidates (official, 433 users).}
+\label{tab:history}
+\centering\footnotesize
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Condition & nDCG@10 & Fallbacks \\
+\midrule
+Unchanged CBF order (control) & 0.192016 & --- \\
+Raw history & 0.191813 & 6 \\
+Fact-preserving summary & 0.189960 & 1 \\
+Structured history & 0.189594 & 2 \\
+Template summary (no LLM) & 0.187853 & 2 \\
+Qwen summary & 0.178460 & 2 \\
+Summary + own risk profile & 0.173896 & 1 \\
+Summary + another user's profile & 0.166459 & 0 \\
+Reference LLM Ranker & 0.198651 & 373 \\
+Reference Ranker, candidates shuffled & 0.180596 & 378 \\
+\midrule
+B1: structured + repeat rule, all assets & 0.474154 & --- \\
+CBF order + repeat rule, all assets (control) & 0.476221 & --- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Ablations of the baseline}
+Recency weighting carries most of the baseline's gain (Table~\ref{tab:ablation}). With the item-CF fill fixed, a plain Buy count costs 0.0444 and the latest Buy alone costs 0.0179; both also lost on development. With the prefix fixed, a popularity fill costs 0.0058 and P3 costs 0.0013. Against Latest buy, the baseline gains 0.0272 (201 better, 145 worse).
+
+\begin{table}[t]
+\caption{Baseline ablations. Development uses the popularity fill for the prefix ablations, as fixed in the rule; official rows keep the item-CF fill. $\Delta$ is each row minus the baseline (better/same/worse).}
+\label{tab:ablation}
+\centering\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.36\columnwidth}rr>{\raggedright\arraybackslash}p{0.27\columnwidth}@{}}
+\toprule
+Variant & Dev mean & Official & $\Delta$ official \\
+\midrule
+\base\ (weighted prefix + item-CF) & 0.5601 & 0.528884 & --- \\
+Weighted prefix + P3 & 0.5591 & 0.527577 & $-0.0013$ (9/410/14) \\
+Weighted prefix + popularity & 0.5550 & 0.523071 & $-0.0058$ (12/391/30) \\
+Weighted prefix + TF-IDF & 0.5480 & 0.517947 & $-0.0109$ (7/395/31) \\
+Recency-only prefix & 0.5414 & 0.511020 & $-0.0179$ (140/118/175) \\
+Count prefix & 0.5258 & 0.484483 & $-0.0444$ (106/111/216) \\
+Latest buy & --- & 0.501732 & $-0.0272$ (145/87/201) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Failure Analysis}
+A purchase can be missed in three ways: it was never a candidate, it was a candidate but ranked outside the top 10, or the model's output was invalid.
+
+\emph{Candidate absent.} This is the main failure of role (d). Only 289 of 433 users have any purchase among their 50 CBF candidates. Of 1,638 repeat user-asset pairs, only 495 are in the pool, and a novel purchase was reachable for only 57 of the 316 users who made one. The baseline avoids this failure because it ranks every eligible asset and puts past assets first.
+
+\emph{Candidate present, ranked out by a valid output.} This is the main failure of role (c): the baseline's positions 11--20 held a purchase for 196 users, but reranking cost 0.037. For role (d) we traced individual cases. 137 users have exactly one purchase among their 50 candidates, with valid outputs for both raw history and the Qwen summary. For 13 of them the summary dropped that purchase from the top 10 while raw history kept it; for 16 the reverse happened, so neither direction dominates. Table~\ref{tab:case} shows the first case in the user list (line 91): the user bought four assets, one in the pool, and had bought it before.
+
+\begin{table}[t]
+\caption{One traced case: rank of the user's only in-pool purchase (``out'' = not in the top 10).}
+\label{tab:case}
+\centering\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Condition & Rank & User nDCG@10 \\
+\midrule
+Unchanged CBF order & 2 & 0.2463 \\
+Raw history, template, structured history & 2 & 0.2463 \\
+Fact-preserving summary & 1 & 0.3904 \\
+\textbf{Qwen summary (valid output)} & \textbf{out} & \textbf{0.0000} \\
+Baseline \base & 1 & 0.7095 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Only the free-form summary dropped the asset. We think the summary left it out, but the stored rankings keep final lists and flags, not summary texts, so this is untested for this user. Truncation is an unlikely general cause: the Qwen summary hit its 120-token cap for only 33 of 433 users, against 311 for the fact-preserving summary, which kept this asset. The baseline reaches three of the four purchases because two of the three outside the pool were also past assets.
+
+\emph{Invalid output.} Rare for Qwen: the top-20 reranks fell back for 3 (raw) and 4 (structured) users, and the history arms for at most 6. The reference Ranker fell back for 373 users, 74 of them over the context limit, so its score mostly measures the CBF order.
+
+\section{Limitations}
+\emph{Scope of the claim.} We tested one 1.7B model at one revision, with greedy decoding and untuned prompts, and used it zero-shot. The studies where LLMs beat classical methods tuned the model~\cite{spadea2025flarko,bao2023tallrec,kang2023rating}, which is our natural next step on pre-cutoff data. Our conclusion is that the LLM methods we tested did not improve on the baseline under these conditions, not that LLMs cannot help with this task.
+
+\emph{Buyer-conditioned users.} Every evaluated user bought at least three distinct assets in the window, so the scores do not describe all of the bank's customers; repeat-aware policies likely look stronger here than they would on everyone.
+
+\emph{Small differences.} The submitted variant differs from its control for 9 users. We report paired counts without significance tests, and the summary-versus-raw direction changed between cohorts.
+
+\emph{One way of combining signals.} Our baseline reserves fixed slots for repeats. A soft blend such as TIFU-KNN~\cite{hu2020tifu}, a tuned blend of repeat and collaborative scores, or a constrained or score-based LLM reranker on the same pool could change how much an LLM can add; we did not test them.
+
+\emph{Purchases, not suitability.} nDCG@10 rewards predicting purchases, not suitability or returns~\cite{sanzcruzado2026investors}. A repeat-first policy can score well while reinforcing portfolio concentration, so its output is not investment advice.
+
+\emph{Missing evidence.} Summary texts and raw outputs were not kept for the 433-user runs, so the traced failure's cause is a hypothesis. Knowledge rewrites were not checked for look-ahead and were kept out of selection.
+
+\section{Reproducibility}\label{sec:repro}
+{\raggedright The code is at \url{https://github.com/Madlyn-Manneh/llm4recsys-final-project}. The submitted predictions (method name \code{team8\_llm}; 4,330 rows; SHA-256 \code{80e7f3cb\dots}; nDCG@10 0.5177207640526549) are reproduced byte for byte by \code{Madlyn\_Manneh/final\_session/llm/team8\_llm.py} with \code{PYTHONHASHSEED=0}, in 8.51\,s end to end on a laptop CPU (the baseline, released as \code{team8\_final}: 6.8\,s). It needs no GPU, because the Qwen rewrites are cached in the repository; generating them took 719 unique calls and 32.0\,s on one H100, with 0 invalid outputs and no training. The item-CF score sums floats over a Python set, so the hash seed can swap two assets whose scores differ only by rounding; across six seeds this never changed a top 10. Per-user files stay outside the repository; their hashes are in the records\ifreviewcopy\else\ (Table~\ref{tab:prov})\fi.\par}
+
+\ifreviewcopy\else
+\begin{table*}[t]
+\caption{Where each result is recorded (repository paths; \code{FS} = \code{Madlyn\_Manneh/final\_session}).}
+\label{tab:prov}
+\centering\scriptsize
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.22\textwidth}>{\raggedright\arraybackslash}p{0.5\textwidth}>{\raggedright\arraybackslash}p{0.2\textwidth}@{}}
+\toprule
+Result & Record & Commit \\
+\midrule
+Baseline selection (Fig.~\ref{fig:caps}), official run & \code{FS/dev/dev\_results.json}, \code{FS/official\_eval.json} & \code{afca249}, \code{aec0121} \\
+Baseline ablations & \code{FS/report/report\_summary\_final.json} & \code{b272cb4}, \code{c5fca49} \\
+LLM selection rule & \code{FS/llm/LLM\_SELECTION\_RULE.md} & \code{b43afa0} \\
+Tables~\ref{tab:main} and \ref{tab:case}, Figs.~\ref{fig:official}--\ref{fig:paired} & \code{FS/llm/llm\_summary.json}, \code{paper\_checks.json} & \code{1f39c84} \\
+Tables~\ref{tab:uncert} and \ref{tab:types}, rerank decomposition & \code{FS/llm/paper\_extra.json} & \code{d98de96} \\
+Standalone reproduction & \code{FS/llm/team8\_llm.py}, cached rewrites & \code{b7a60f0} \\
+Table~\ref{tab:history}, Encoder rewrites & \code{Rustam\_Shangareev/final433/} & \code{ba32fed}, \code{9d8a7f5} \\
+Repeat-first rows, literature scan & \code{Abaidullah\_Seikh/Project/Final433/} & \code{d3115cc}, \code{3af289e}, \code{7c37afe} \\
+\bottomrule
+\end{tabular}
+\end{table*}
+\fi
+
+\ifreviewcopy\else
+\section*{Author Contributions}
+Abaidullah Seikh designed the structured-history and fact-preserving arms and the repeat-first rule, chose B1 on development users, scored the repeat-first comparison with its CBF control, and prepared the literature scan (\code{Abaidullah\_Seikh/Project/Final433}). Madlyn Manneh designed the profile arms, and built and selected the baseline: the development cohorts, the selection rules committed before scoring, and the official runs. She also ran the LLM selection, the ablations and the failure trace, and compiled this paper (\code{Madlyn\_Manneh/final\_session}). Rustam Shangareev ran every Qwen condition on GPU: the history and profile arms, the reference Ranker, the Encoder rewrites for four cutoffs, the top-20 reranks and the knowledge rewrites. He checked each ranking file with the evaluation script (\code{Rustam\_Shangareev/final433}).
+
+\section*{Use of AI Tools}
+Madlyn Manneh used opencode v2.0.27 with DeepSeek V4 Pro, which created every file in her folder, ran every command and made every commit. She developed the scripts, rules, and agent instructions, and she compared each output with the expected hashes and scores before committing. The repository README and the selection rules (\code{FILL\_RULE.md}, \code{LLM\_SELECTION\_RULE.md}) were drafted with Claude's assistance. Rustam Shangareev used OpenAI Codex Desktop with \code{gpt-6.2-sol} to implement, run and verify his experiments. Abaidullah Seikh used OpenCode 1.18.31 (1.19.6 by the end) with OpenAI \code{gpt-6-astra} (\code{gpt-6.1-sol} for earlier work) to implement and run his comparisons, and Claude Opus 5.5 for planning, prompts and checking outputs. The evaluation script, hash gates and script self-tests were automated; the authors checked that independent reproductions agreed.
+
+\section*{AI Review}
+The research content of this paper was reviewed by PaperReview.ai (Stanford) on 14 December 2026, target venue ``Other: Recommender Systems Workshop''; the review recommends weak acceptance. The reviewed copy omitted this section, the Author Contributions and Use of AI Tools sections and Table~\ref{tab:prov}; with them included, the service declined two earlier submissions as not appearing to be a research paper. A review of the previous draft (token \nolinkurl{xXnpO1mKyxViAVR36w4zV7a6yfu26BzCBLuwjVLHCkI}) led to the bootstrap intervals, the repeat and new-asset breakdown and the rerank decomposition. After the final review we only clarified wording: the caption of Table~\ref{tab:types}, the description of the selection rule, and the source of the submitted model's gap.
+
+\noindent Review token:\\ {\footnotesize\ttfamily 3SQnxdhwabdwq3C8JhPZlVmBDEULW8vsh4ql6oNzEQM}\\[2pt]
+{\raggedright Link:\\ \footnotesize\url{https://paperreview.ai/review?token=3SQnxdhwabdwq3C8JhPZlVmBDEULW8vsh4ql6oNzEQM}\par}
+
+\fi
+
+\begin{thebibliography}{00}
+\bibitem{hou2024llmrank} Y. Hou, J. Zhang, Z. Lin, H. Lu, R. Xie, J. McAuley, and W. X. Zhao, ``Large language models are zero-shot rankers for recommender systems,'' in \emph{Proc. ECIR}, 2024. arXiv:2305.08845.
+\bibitem{sanzcruzado2024fartrans} J. Sanz-Cruzado, N. Droukas, and R. McCreadie, ``FAR-Trans: An investment dataset for financial asset recommendation,'' in \emph{IJCAI-24 Workshop on Recommender Systems in Finance (Fin-RecSys)}, 2024. arXiv:2407.08692. Dataset: doi:10.5525/gla.researchdata.1658.
+\bibitem{sanzcruzado2026investors} J. Sanz-Cruzado, R. McCreadie, N. Droukas, C. Macdonald, and I. Ounis, ``Investors are (not) always right: A comparison of transaction-based and profitability-based metrics for financial asset recommendations,'' \emph{ACM Trans. Inf. Syst.}, vol. 44, no. 2, art. 51, 2026. doi:10.1145/3780097.
+\bibitem{ramos2024upr} J. Ramos, H. A. Rahmani, X. Wang, X. Fu, and A. Lipani, ``Transparent and scrutable recommendations using natural language user profiles,'' in \emph{Proc. ACL}, 2024, pp. 13971--13984. doi:10.18653/v1/2024.acl-long.753.
+\bibitem{gao2025langptune} Z. Gao, J. Zhou, Y. Dai, and T. Joachims, ``LangPTune: Optimizing language-based user profiles for recommendation,'' in \emph{Proc. CIKM}, 2025, pp. 707--717. doi:10.1145/3746252.3761369.
+\bibitem{spadea2025flarko} F. Spadea and O. Seneviratne, ``Aligning language models with investor and market behavior for financial recommendations,'' in \emph{Proc. ICAIF}, 2025, pp. 509--517. doi:10.1145/3768292.3770399.
+\bibitem{sarwar2001item} B. Sarwar, G. Karypis, J. Konstan, and J. Riedl, ``Item-based collaborative filtering recommendation algorithms,'' in \emph{Proc. WWW}, 2001.
+\bibitem{cooper2014random} C. Cooper, S. H. Lee, T. Radzik, and Y. Siantos, ``Random walks in recommender systems: Exact computation and simulations,'' in \emph{Proc. WWW Companion}, 2014.
+\bibitem{anderson2014repeat} A. Anderson, R. Kumar, A. Tomkins, and S. Vassilvitskii, ``The dynamics of repeat consumption,'' in \emph{Proc. WWW}, 2014.
+\bibitem{lyu2024llmrec} H. Lyu et al., ``LLM-Rec: Personalized recommendation via prompting large language models,'' in \emph{Findings of NAACL}, 2024, pp. 583--612. doi:10.18653/v1/2024.findings-naacl.39.
+\bibitem{bao2023tallrec} K. Bao, J. Zhang, Y. Zhang, W. Wang, F. Feng, and X. He, ``TALLRec: An effective and efficient tuning framework to align large language model with recommendation,'' in \emph{Proc. RecSys}, 2023. arXiv:2305.00447.
+\bibitem{kang2023rating} W.-C. Kang, J. Ni, N. Mehta, M. Sathiamoorthy, L. Hong, E. Chi, and D. Z. Cheng, ``Do LLMs understand user preferences? Evaluating LLMs on user rating prediction,'' 2023. arXiv:2305.06474.
+\bibitem{yue2023llamarec} Z. Yue, S. Rabhi, G. de Souza Pereira Moreira, D. Wang, and E. Oldridge, ``LlamaRec: Two-stage recommendation using large language models for ranking,'' 2023. arXiv:2311.02089.
+\bibitem{hu2020tifu} H. Hu, X. He, J. Gao, and Z.-L. Zhang, ``Modeling personalized item frequency information for next-basket recommendation,'' in \emph{Proc. SIGIR}, 2020. arXiv:2006.00556.
+\end{thebibliography}
+
+\end{document}
