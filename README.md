@@ -48,7 +48,7 @@ Recorded outputs: `Madlyn_Manneh/final_session/llm/team8_llm_run.json` (this com
 1. **Repeat prefix (no LLM).** Previously bought eligible assets, ordered by a recency-weighted Buy count: each Buy adds 0.5^(age in days / 90). Ties go to the more recent Buy, then to ISIN order. At most 10 assets. This is the same prefix as `team8_final`.
 2. **Fill (LLM).** Remaining places are ranked by the course Encoder (`far_trans_llm_baselines/encoder.py`): a buy-count-weighted TF-IDF profile over the original asset descriptions combined (`combine_views`) with their Qwen paraphrases. Ties go to Buy popularity in the 90 days before the cutoff. 307 of the 433 users have 10 or more past assets, so the fill matters for 126 users.
 
-LLM settings for the paraphrases: `Qwen/Qwen3-1.7B`, revision `70d244cc86ccca08cf5af4e1e306ecf908b1ad5e`, the course Encoder's official prompt, float32, TF32 off, greedy decoding, thinking disabled, batch size 32, at most 160 new tokens. They were generated on one NVIDIA H100 80GB (Python 3.11.5, torch 2.9.1+cu128, transformers 4.57.6, SDPA attention). Notebook: `Rustam_Shangareev/final433/encoder_defence433_official.ipynb`; records: `encoder_official_metrics.json` and `encoder_dev_metrics.json` in the same folder.
+LLM settings for the paraphrases: `Qwen/Qwen3-1.7B` (1.7 billion parameters, below the 8-billion limit), revision `70d244cc86ccca08cf5af4e1e306ecf908b1ad5e`, the course Encoder's official prompt, float32, TF32 off, greedy decoding, thinking disabled, batch size 32, at most 160 new tokens. They were generated on one NVIDIA H100 80GB (Python 3.11.5, torch 2.9.1+cu128, transformers 4.57.6, SDPA attention). Notebook: `Rustam_Shangareev/final433/encoder_defence433_official.ipynb`; records: `encoder_official_metrics.json` and `encoder_dev_metrics.json` in the same folder.
 
 Cached rewrites: `Madlyn_Manneh/final_session/llm/rewrites/<cutoff>/` holds `original_text.json` and `generated_text.json` for the three development cutoffs and the official cutoff. They map ISINs to asset text and contain no customer data. `team8_llm.py` refuses to run if the original texts differ from the starter's descriptions of the eligible assets.
 
@@ -94,6 +94,7 @@ Expected: `predictions.csv` SHA-256 `e8beba1bde9511b11ff4368f9d75cd7d1ee995e9c41
 - Reading the customer's history (raw, summaries, structured, risk profiles, supplied Ranker) on the starter's 50 CBF candidates: `Rustam_Shangareev/final433/` (`official_433_metrics.json`, `reranking_section.md`; commits `ba32fed`, `9d8a7f5`).
 - Repeat-first rule on those rankings and its CBF control: `Abaidullah_Seikh/Project/Final433/` (`results/official_433.json`; commits `d3115cc`, `e552880`).
 - Failure-case figures: `Madlyn_Manneh/final_session/llm/paper_checks.json` (commit `1f39c84`).
+- Bootstrap intervals, repeat-versus-new breakdown and rerank decomposition: `Madlyn_Manneh/final_session/llm/paper_extra.json`, from `paper_extra.py` (10,000 user-level resamples, seed 0).
 
 All official numbers were produced by the instructor's evaluator on files with 4,330 rows.
 
